@@ -253,86 +253,86 @@ var C = class extends HTMLElement {
 };
 C.elementStyles = [], C.shadowRootOptions = { mode: "open" }, C[y("elementProperties")] = /* @__PURE__ */ new Map(), C[y("finalized")] = /* @__PURE__ */ new Map(), v?.({ ReactiveElement: C }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var w = globalThis, ee = (e) => e, T = w.trustedTypes, te = T ? T.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ne = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, re = "?" + E, ie = `<${re}>`, D = document, O = () => D.createComment(""), k = (e) => e === null || typeof e != "object" && typeof e != "function", ae = Array.isArray, oe = (e) => ae(e) || typeof e?.[Symbol.iterator] == "function", A = "[ 	\n\f\r]", j = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, se = /-->/g, ce = />/g, M = RegExp(`>|${A}(?:([^\\s"'>=/]+)(${A}*=${A}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), le = /'/g, ue = /"/g, de = /^(?:script|style|textarea|title)$/i, N = ((e) => (t, ...n) => ({
+var w = globalThis, T = (e) => e, E = w.trustedTypes, ee = E ? E.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, te = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, ne = "?" + D, re = `<${ne}>`, O = document, k = () => O.createComment(""), A = (e) => e === null || typeof e != "object" && typeof e != "function", ie = Array.isArray, ae = (e) => ie(e) || typeof e?.[Symbol.iterator] == "function", j = "[ 	\n\f\r]", M = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, oe = /-->/g, se = />/g, N = RegExp(`>|${j}(?:([^\\s"'>=/]+)(${j}*=${j}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, ue = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), P = Symbol.for("lit-noChange"), F = Symbol.for("lit-nothing"), fe = /* @__PURE__ */ new WeakMap(), I = D.createTreeWalker(D, 129);
-function pe(e, t) {
-	if (!ae(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return te === void 0 ? t : te.createHTML(t);
+}))(1), F = Symbol.for("lit-noChange"), I = Symbol.for("lit-nothing"), de = /* @__PURE__ */ new WeakMap(), L = O.createTreeWalker(O, 129);
+function fe(e, t) {
+	if (!ie(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return ee === void 0 ? t : ee.createHTML(t);
 }
-var me = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = j;
+var pe = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = M;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === j ? c[1] === "!--" ? o = se : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = M) : (de.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = M) : o = ce : o === M ? c[0] === ">" ? (o = i ?? j, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? M : c[3] === "\"" ? ue : le) : o === ue || o === le ? o = M : o === se || o === ce ? o = j : (o = M, i = void 0);
-		let d = o === M && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === j ? n + ie : l >= 0 ? (r.push(s), n.slice(0, l) + ne + n.slice(l) + E + d) : n + E + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === M ? c[1] === "!--" ? o = oe : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = N) : (ue.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = N) : o = se : o === N ? c[0] === ">" ? (o = i ?? M, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? N : c[3] === "\"" ? le : ce) : o === le || o === ce ? o = N : o === oe || o === se ? o = M : (o = N, i = void 0);
+		let d = o === N && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === M ? n + re : l >= 0 ? (r.push(s), n.slice(0, l) + te + n.slice(l) + D + d) : n + D + (l === -2 ? t : d);
 	}
-	return [pe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, L = class e {
+	return [fe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, R = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = me(t, n);
-		if (this.el = e.createElement(l, r), I.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = pe(t, n);
+		if (this.el = e.createElement(l, r), L.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = I.nextNode()) !== null && c.length < s;) {
+		for (; (i = L.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ne)) {
-					let t = u[o++], n = i.getAttribute(e).split(E), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(te)) {
+					let t = u[o++], n = i.getAttribute(e).split(D), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? ge : r[1] === "?" ? _e : r[1] === "@" ? ve : B
+						ctor: r[1] === "." ? he : r[1] === "?" ? ge : r[1] === "@" ? _e : V
 					}), i.removeAttribute(e);
-				} else e.startsWith(E) && (c.push({
+				} else e.startsWith(D) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (de.test(i.tagName)) {
-					let e = i.textContent.split(E), t = e.length - 1;
+				if (ue.test(i.tagName)) {
+					let e = i.textContent.split(D), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = T ? T.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], O()), I.nextNode(), c.push({
+						i.textContent = E ? E.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], k()), L.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], O());
+						i.append(e[t], k());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === re) c.push({
+				if (i.data === ne) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(E, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(D, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += E.length - 1;
+					}), e += D.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = D.createElement("template");
+		let n = O.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function R(e, t, n = e, r) {
-	if (t === P) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = k(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = R(e, i._$AS(e, t.values), i, r)), t;
+function z(e, t, n = e, r) {
+	if (t === F) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = A(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = z(e, i._$AS(e, t.values), i, r)), t;
 }
-var he = class {
+var me = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +343,28 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? D).importNode(t, !0);
-		I.currentNode = r;
-		let i = I.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? O).importNode(t, !0);
+		L.currentNode = r;
+		let i = L.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new z(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ye(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new B(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ve(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = I.nextNode(), a++);
+			a !== s?.index && (i = L.nextNode(), a++);
 		}
-		return I.currentNode = D, r;
+		return L.currentNode = O, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, z = class e {
+}, B = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = F, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = I, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var he = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = R(this, e, t), k(e) ? e === F || e == null || e === "" ? (this._$AH !== F && this._$AR(), this._$AH = F) : e !== this._$AH && e !== P && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? oe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = z(this, e, t), A(e) ? e === I || e == null || e === "" ? (this._$AH !== I && this._$AR(), this._$AH = I) : e !== this._$AH && e !== F && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ae(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,36 +386,36 @@ var he = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== F && k(this._$AH) ? this._$AA.nextSibling.data = e : this.T(D.createTextNode(e)), this._$AH = e;
+		this._$AH !== I && A(this._$AH) ? this._$AA.nextSibling.data = e : this.T(O.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = L.createElement(pe(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = R.createElement(fe(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new he(r, this), n = e.u(this.options);
+			let e = new me(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = fe.get(e.strings);
-		return t === void 0 && fe.set(e.strings, t = new L(e)), t;
+		let t = de.get(e.strings);
+		return t === void 0 && de.set(e.strings, t = new R(e)), t;
 	}
 	k(t) {
-		ae(this._$AH) || (this._$AH = [], this._$AR());
+		ie(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(O()), this.O(O()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(k()), this.O(k()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = ee(e).nextSibling;
-			ee(e).remove(), e = t;
+			let t = T(e).nextSibling;
+			T(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, B = class {
+}, V = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = F, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = F;
+		this.type = 1, this._$AH = I, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = I;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = R(this, e, t, 0), a = !k(e) || e !== this._$AH && e !== P, a && (this._$AH = e);
+		if (i === void 0) e = z(this, e, t, 0), a = !A(e) || e !== this._$AH && e !== F, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = R(this, r[n + o], t, o), s === P && (s = this._$AH[o]), a ||= !k(s) || s !== this._$AH[o], s === F ? e = F : e !== F && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = z(this, r[n + o], t, o), s === F && (s = this._$AH[o]), a ||= !A(s) || s !== this._$AH[o], s === I ? e = I : e !== I && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === F ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === I ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, ge = class extends B {
+}, he = class extends V {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === F ? void 0 : e;
+		this.element[this.name] = e === I ? void 0 : e;
 	}
-}, _e = class extends B {
+}, ge = class extends V {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== F);
+		this.element.toggleAttribute(this.name, !!e && e !== I);
 	}
-}, ve = class extends B {
+}, _e = class extends V {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = R(this, e, t, 0) ?? F) === P) return;
-		let n = this._$AH, r = e === F && n !== F || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== F && (n === F || r);
+		if ((e = z(this, e, t, 0) ?? I) === F) return;
+		let n = this._$AH, r = e === I && n !== I || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== I && (n === I || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, ye = class {
+}, ve = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,18 +471,18 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		R(this, e);
+		z(this, e);
 	}
-}, be = w.litHtmlPolyfillSupport;
-be?.(L, z), (w.litHtmlVersions ??= []).push("3.3.3");
-var xe = (e, t, n) => {
+}, ye = w.litHtmlPolyfillSupport;
+ye?.(R, B), (w.litHtmlVersions ??= []).push("3.3.3");
+var be = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new z(t.insertBefore(O(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new B(t.insertBefore(k(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, V = globalThis, H = class extends C {
+}, H = globalThis, U = class extends C {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +492,7 @@ var xe = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = xe(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = be(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -501,24 +501,24 @@ var xe = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return P;
+		return F;
 	}
 };
-H._$litElement$ = !0, H.finalized = !0, V.litElementHydrateSupport?.({ LitElement: H });
-var Se = V.litElementPolyfillSupport;
-Se?.({ LitElement: H }), (V.litElementVersions ??= []).push("4.2.2");
+U._$litElement$ = !0, U.finalized = !0, H.litElementHydrateSupport?.({ LitElement: U });
+var xe = H.litElementPolyfillSupport;
+xe?.({ LitElement: U }), (H.litElementVersions ??= []).push("4.2.2");
 // node_modules/@lit/reactive-element/decorators/custom-element.js
-var Ce = (e) => (t, n) => {
+var Se = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer(() => {
 		customElements.define(e, t);
 	});
-}, we = {
+}, Ce = {
 	attribute: !0,
 	type: String,
 	converter: b,
 	reflect: !1,
 	hasChanged: x
-}, Te = (e = we, t, n) => {
+}, we = (e = Ce, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -541,15 +541,15 @@ var Ce = (e) => (t, n) => {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function U(e) {
-	return (t, n) => typeof n == "object" ? Te(e, t, n) : ((e, t, n) => {
+function Te(e) {
+	return (t, n) => typeof n == "object" ? we(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // node_modules/@lit/reactive-element/decorators/state.js
 function W(e) {
-	return U({
+	return Te({
 		...e,
 		state: !0,
 		attribute: !1
@@ -1176,7 +1176,7 @@ var Ne = {
 		"heat_pump",
 		"gas"
 	]
-}, Q = class extends H {
+}, Q = class extends U {
 	constructor(...e) {
 		super(...e), this.expandedRuleIndex = 0, this.revealPasscodes = !1, this.defaultSchemaCache = /* @__PURE__ */ new Map(), this.triggeredSchemaCache = /* @__PURE__ */ new Map(), this.ruleSchemaCache = /* @__PURE__ */ new Map(), this.computeLabel = (e) => e.label || e.name, this.computeHelper = (e) => e.helper || "";
 	}
@@ -1356,9 +1356,19 @@ var Ne = {
 			label: "Show Keypad Button on Secure Card",
 			selector: { boolean: {} }
 		}), t && i.push({
+			name: "keypad_arm_automation",
+			label: "Set Alarm (Arm) Automation",
+			helper: "Existing Home Assistant automation to run when setting/arming the alarm",
+			selector: { entity: { domain: "automation" } }
+		}, {
+			name: "keypad_away_automation",
+			label: "Arm Away Automation (Optional)",
+			helper: "Optional automation to run when Away is pressed (uses Arm automation if blank)",
+			selector: { entity: { domain: "automation" } }
+		}, {
 			name: "keypad_entity",
-			label: "Alarm Control Panel Entity",
-			helper: "Home Assistant alarm_control_panel entity (e.g. alarm_control_panel.home_alarm) for Arm Home and Arm Away",
+			label: "Alarm Status Entity (Optional)",
+			helper: "Optional alarm_control_panel entity to display live status (Disarmed / Armed) and switch to Armed view",
 			selector: { entity: { domain: "alarm_control_panel" } }
 		}, {
 			name: "keypad_chime",
@@ -1389,9 +1399,14 @@ var Ne = {
 			selector: { boolean: {} }
 		}];
 		return e && n.push({
+			name: "triggered_disarm_automation",
+			label: "Disable Alarm (Disarm) Automation",
+			helper: "Existing Home Assistant automation to run when disabling/disarming the alarm",
+			selector: { entity: { domain: "automation" } }
+		}, {
 			name: "triggered_entity",
-			label: "Alarm Control Panel Entity",
-			helper: "Home Assistant alarm_control_panel entity to monitor for triggered state and disarm (defaults to Secure Card keypad entity if blank)",
+			label: "Alarm Status Entity (Optional)",
+			helper: "Optional alarm_control_panel entity to monitor for triggered state (defaults to Secure Card status entity if blank)",
 			selector: { entity: { domain: "alarm_control_panel" } }
 		}, {
 			name: "triggered_message",
@@ -1503,7 +1518,7 @@ var Ne = {
 			arm_delay: Math.max(0, Math.floor(Number(t.keypad_arm_delay ?? r.arm_delay ?? 0))),
 			chime: J(t.keypad_chime ?? r.chime)
 		};
-		delete i.arm_value, delete i.away_value, delete i.disarm_value, t.keypad_entity && String(t.keypad_entity).trim() !== "" ? i.entity = String(t.keypad_entity).trim() : delete i.entity;
+		delete i.arm_value, delete i.away_value, delete i.disarm_value, t.keypad_entity && String(t.keypad_entity).trim() !== "" ? i.entity = String(t.keypad_entity).trim() : delete i.entity, t.keypad_arm_automation && String(t.keypad_arm_automation).trim() !== "" ? i.arm_automation = String(t.keypad_arm_automation).trim() : delete i.arm_automation, t.keypad_away_automation && String(t.keypad_away_automation).trim() !== "" ? i.away_automation = String(t.keypad_away_automation).trim() : delete i.away_automation;
 		let a = {
 			...this.config.default_alert || {},
 			template: t.template || "SECURE",
@@ -1532,7 +1547,7 @@ var Ne = {
 			icon: t.triggered_icon || "mdi:shield-alert",
 			chime: i
 		};
-		t.triggered_entity && String(t.triggered_entity).trim() !== "" ? a.entity = String(t.triggered_entity).trim() : delete a.entity, this.emitConfigChanged({
+		t.triggered_entity && String(t.triggered_entity).trim() !== "" ? a.entity = String(t.triggered_entity).trim() : delete a.entity, t.triggered_disarm_automation && String(t.triggered_disarm_automation).trim() !== "" ? a.disarm_automation = String(t.triggered_disarm_automation).trim() : delete a.disarm_automation, this.emitConfigChanged({
 			...this.config,
 			type: this.config.type || "custom:guardian-alerts-card",
 			triggered_alarm: a
@@ -1620,159 +1635,194 @@ var Ne = {
 			alerts: n
 		});
 	}
+	renderExpansionPanel(e) {
+		let { index: t, isOpen: n, icon: r, iconColorVar: i, badge: a, badgeClass: o, title: s, subtitle: c, actions: l, content: u } = e, d = P`
+      <div slot="header" class="panel-header">
+        <ha-icon
+          class="panel-icon"
+          .icon=${r}
+          style=${i ? `color: ${i};` : ""}
+        ></ha-icon>
+        <div class="panel-header-text">
+          <div class="panel-title-row">
+            ${a ? P`<span class="priority-badge ${o || ""}">${a}</span>` : I}
+            <span class="panel-title">${s}</span>
+          </div>
+          ${c ? P`<span class="panel-subtitle">${c}</span>` : I}
+        </div>
+        ${l ? P`<div class="panel-actions" @click=${(e) => e.stopPropagation()}>${l}</div>` : I}
+      </div>
+    `;
+		return customElements.get("ha-expansion-panel") ? P`
+        <ha-expansion-panel
+          outlined
+          .expanded=${n}
+          @expanded-changed=${(e) => {
+			let n = !!e.detail?.expanded;
+			n && this.expandedRuleIndex !== t ? this.expandedRuleIndex = t : !n && this.expandedRuleIndex === t && (this.expandedRuleIndex = null);
+		}}
+        >
+          ${d}
+          <div class="panel-content">${n ? u : I}</div>
+        </ha-expansion-panel>
+      ` : P`
+      <div class="ha-panel ${n ? "expanded" : ""}">
+        <div class="ha-panel-header" @click=${() => this.toggleAccordion(t)}>
+          ${d}
+          <ha-icon
+            class="ha-panel-chevron ${n ? "open" : ""}"
+            icon="mdi:chevron-down"
+          ></ha-icon>
+        </div>
+        ${n ? P`<div class="panel-content ha-panel-body">${u}</div>` : I}
+      </div>
+    `;
+	}
+	renderDeleteIconButton(e, t) {
+		return customElements.get("ha-icon-button") ? P`
+        <ha-icon-button
+          class="delete-icon-btn"
+          .label=${e}
+          title=${e}
+          @click=${t}
+        >
+          <ha-icon icon="mdi:delete-outline"></ha-icon>
+        </ha-icon-button>
+      ` : P`
+      <button
+        type="button"
+        class="ha-icon-btn delete-icon-btn"
+        title=${e}
+        aria-label=${e}
+        @click=${t}
+      >
+        <ha-icon icon="mdi:delete-outline"></ha-icon>
+      </button>
+    `;
+	}
 	render() {
-		if (!this.config) return F;
+		if (!this.config) return I;
 		let e = this.config.show_default_alert !== !1, t = this.config.default_alert?.keypad, n = t?.enabled !== !1, r = this.expandedRuleIndex === -1, i = {
 			show_default_alert: e,
 			message: this.config.default_alert?.message ?? "All Secured",
 			template: (this.config.default_alert?.template || "SECURE").toUpperCase(),
 			icon: this.config.default_alert?.icon || "mdi:shield-check",
 			keypad_enabled: n,
+			keypad_arm_automation: t?.arm_automation || "",
+			keypad_away_automation: t?.away_automation || "",
 			keypad_entity: t?.entity || "",
 			keypad_arm_delay: Math.max(0, Math.floor(Number(t?.arm_delay ?? 0))),
 			keypad_chime: J(t?.chime)
 		}, a = this.config.triggered_alarm, o = a?.enabled !== !1, s = a?.passcodes || [], c = this.expandedRuleIndex === -2, l = {
 			triggered_enabled: o,
+			triggered_disarm_automation: a?.disarm_automation || "",
 			triggered_entity: a?.entity || "",
 			triggered_message: a?.message ?? "Alarm Triggered",
 			triggered_template: (a?.template || "CRITICAL").toUpperCase(),
 			triggered_icon: a?.icon || "mdi:shield-alert",
 			triggered_chime: J(a?.chime)
-		};
-		return N`
+		}, u = [e ? "Enabled" : "Disabled"];
+		e && n && u.push(t?.arm_automation ? `Arm: ${t.arm_automation}` : "Keypad enabled");
+		let d = [o ? "Enabled" : "Disabled"];
+		return o && a?.disarm_automation && d.push(`Disarm: ${a.disarm_automation}`), P`
       <div class="editor-container">
         <!-- Default "All Secured" Rule Card (Collapsible) -->
-        <div class="rule-card secure-card">
-          <div
-            class="rule-header clickable"
-            @click=${() => this.toggleAccordion(-1)}
-          >
-            <div class="rule-header-left">
-              <span class="priority-pill priority-secure">DEFAULT</span>
-              <span class="rule-title">
-                🛡️ ${i.message || "All Secured"} (${e ? "Enabled" : "Disabled"})
-              </span>
-            </div>
-            <div class="rule-header-actions">
-              <button
-                type="button"
-                class="btn-collapse"
-                title=${r ? "Collapse" : "Expand"}
-              >
-                <span class="chevron ${r ? "open" : ""}">▼</span>
-              </button>
-            </div>
-          </div>
-
-          ${r ? N`
-                <div class="rule-body">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${i}
-                    .schema=${this.getDefaultAlertSchema(e, n)}
-                    .computeLabel=${this.computeLabel}
-                    .computeHelper=${this.computeHelper}
-                    @value-changed=${(e) => this.onDefaultAlertFormChanged(e)}
-                  ></ha-form>
-                </div>
-              ` : F}
-        </div>
+        ${this.renderExpansionPanel({
+			index: -1,
+			isOpen: r,
+			icon: i.icon || "mdi:shield-check",
+			iconColorVar: "var(--success-color, #22c55e)",
+			badge: "DEFAULT",
+			badgeClass: "badge-secure",
+			title: i.message || "All Secured",
+			subtitle: u.join(" · "),
+			content: P`
+            <ha-form
+              .hass=${this.hass}
+              .data=${i}
+              .schema=${this.getDefaultAlertSchema(e, n)}
+              .computeLabel=${this.computeLabel}
+              .computeHelper=${this.computeHelper}
+              @value-changed=${(e) => this.onDefaultAlertFormChanged(e)}
+            ></ha-form>
+          `
+		})}
 
         <!-- Triggered Alarm Disarm Card (Collapsible) -->
-        <div class="rule-card triggered-card">
-          <div
-            class="rule-header clickable"
-            @click=${() => this.toggleAccordion(-2)}
-          >
-            <div class="rule-header-left">
-              <span class="priority-pill priority-triggered">TRIGGERED</span>
-              <span class="rule-title">
-                🚨 ${l.triggered_message || "Alarm Triggered"} (${o ? "Enabled" : "Disabled"})
-              </span>
-            </div>
-            <div class="rule-header-actions">
-              <button
-                type="button"
-                class="btn-collapse"
-                title=${c ? "Collapse" : "Expand"}
-              >
-                <span class="chevron ${c ? "open" : ""}">▼</span>
-              </button>
-            </div>
-          </div>
+        ${this.renderExpansionPanel({
+			index: -2,
+			isOpen: c,
+			icon: l.triggered_icon || "mdi:shield-alert",
+			iconColorVar: "var(--error-color, #ef4444)",
+			badge: "TRIGGERED",
+			badgeClass: "badge-triggered",
+			title: l.triggered_message || "Alarm Triggered",
+			subtitle: d.join(" · "),
+			content: P`
+            <ha-form
+              .hass=${this.hass}
+              .data=${l}
+              .schema=${this.getTriggeredAlarmSchema(o)}
+              .computeLabel=${this.computeLabel}
+              .computeHelper=${this.computeHelper}
+              @value-changed=${(e) => this.onTriggeredAlarmFormChanged(e)}
+            ></ha-form>
 
-          ${c ? N`
-                <div class="rule-body">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${l}
-                    .schema=${this.getTriggeredAlarmSchema(o)}
-                    .computeLabel=${this.computeLabel}
-                    .computeHelper=${this.computeHelper}
-                    @value-changed=${(e) => this.onTriggeredAlarmFormChanged(e)}
-                  ></ha-form>
+            ${o ? P`
+                  <div class="passcodes-section">
+                    <div class="passcodes-header">
+                      <div class="passcodes-title-group">
+                        <span class="passcodes-title">Disarm Passcodes</span>
+                        <span class="passcodes-hint">
+                          Optional local passcodes (numbers only, max 4 digits) required to disarm. Leave empty to disarm without a card passcode.
+                        </span>
+                      </div>
+                      <div class="passcodes-header-actions">
+                        <button
+                          type="button"
+                          class="ha-action-btn"
+                          @click=${() => this.revealPasscodes = !this.revealPasscodes}
+                        >
+                          <ha-icon icon=${this.revealPasscodes ? "mdi:eye-off" : "mdi:eye"}></ha-icon>
+                          <span>${this.revealPasscodes ? "Hide" : "Show"}</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="ha-action-btn primary"
+                          @click=${() => this.addPasscode()}
+                        >
+                          <ha-icon icon="mdi:plus"></ha-icon>
+                          <span>Add Passcode</span>
+                        </button>
+                      </div>
+                    </div>
 
-                  ${o ? N`
-                        <div class="passcodes-section">
-                          <div class="passcodes-header">
-                            <div class="passcodes-title-group">
-                              <span class="passcodes-title">Disarm Passcodes</span>
-                              <span class="passcodes-hint">
-                                Optional local passcodes (numbers only, max 4 digits) required to disarm when the alarm is triggered. Leave empty to use your alarm_control_panel's own code or disarm without a card passcode.
-                              </span>
-                            </div>
-                            <div class="passcodes-header-actions">
-                              <button
-                                type="button"
-                                class="btn-secondary-sm"
-                                @click=${() => this.revealPasscodes = !this.revealPasscodes}
-                              >
-                                ${this.revealPasscodes ? "Hide" : "Show"}
-                              </button>
-                              <button
-                                type="button"
-                                class="btn-secondary-sm"
-                                @click=${() => this.addPasscode()}
-                              >
-                                + Add Passcode
-                              </button>
-                            </div>
-                          </div>
-
-                          ${s.length > 0 ? N`
-                                <div class="passcodes-list">
-                                  ${s.map((e, t) => N`
-                                      <div class="passcode-row">
-                                        <input
-                                          class="passcode-input"
-                                          type=${this.revealPasscodes ? "text" : "password"}
-                                          inputmode="numeric"
-                                          pattern="[0-9]*"
-                                          maxlength="4"
-                                          placeholder="4-digit PIN #${t + 1}"
-                                          .value=${e}
-                                          @input=${(e) => {
-			let n = e.target, r = n.value.replace(/\D/g, "").slice(0, 4);
-			n.value !== r && (n.value = r), this.updatePasscode(t, r);
-		}}
-                                        />
-                                        <button
-                                          type="button"
-                                          class="btn-danger-sm"
-                                          title="Remove passcode"
-                                          @click=${() => this.removePasscode(t)}
-                                        >
-                                          Remove
-                                        </button>
-                                      </div>
-                                    `)}
+                    ${s.length > 0 ? P`
+                          <div class="passcodes-list">
+                            ${s.map((e, t) => P`
+                                <div class="passcode-row">
+                                  <input
+                                    class="passcode-input"
+                                    type=${this.revealPasscodes ? "text" : "password"}
+                                    inputmode="numeric"
+                                    pattern="[0-9]*"
+                                    maxlength="4"
+                                    placeholder="4-digit PIN #${t + 1}"
+                                    .value=${e}
+                                    @input=${(e) => {
+				let n = e.target, r = n.value.replace(/\D/g, "").slice(0, 4);
+				n.value !== r && (n.value = r), this.updatePasscode(t, r);
+			}}
+                                  />
+                                  ${this.renderDeleteIconButton("Remove passcode", () => this.removePasscode(t))}
                                 </div>
-                              ` : F}
-                        </div>
-                      ` : F}
-                </div>
-              ` : F}
-        </div>
+                              `)}
+                          </div>
+                        ` : I}
+                  </div>
+                ` : I}
+          `
+		})}
 
         <!-- Collapsible Alert Rules List (Only 1 open at a time) -->
         ${this.config.alerts.map((e, t) => {
@@ -1786,260 +1836,301 @@ var Ne = {
 				chime: s,
 				icon: e.icon || "",
 				message: e.message || ""
-			}, m = a.length === 0 ? "No entity selected" : a.length === 1 ? a[0] : `${a[0]} +${a.length - 1} more`;
-			return N`
-            <div class="rule-card ${n ? "expanded" : "collapsed"}">
-              <div
-                class="rule-header clickable"
-                @click=${() => this.toggleAccordion(t)}
-              >
-                <div class="rule-header-left">
-                  <span class="priority-pill priority-${r.toLowerCase()}">${r}</span>
-                  <div class="rule-summary">
-                    <span class="rule-title">
-                      ${u} (${i.name})
-                    </span>
-                    <span class="rule-subtitle">
-                      ${m}
-                      ${o.length > 0 ? ` · [${o.join(", ")}]` : ""}
-                      ${s === "none" ? "" : ` · 🔔 ${s}`}
-                    </span>
-                  </div>
-                </div>
-                <div class="rule-header-actions">
-                  <button
-                    type="button"
-                    class="btn-danger-sm"
-                    title="Remove Rule"
-                    @click=${(e) => this.removeRule(t, e)}
-                  >
-                    Remove
-                  </button>
-                  <button
-                    type="button"
-                    class="btn-collapse"
-                    title=${n ? "Collapse rule" : "Expand rule"}
-                  >
-                    <span class="chevron ${n ? "open" : ""}">▼</span>
-                  </button>
-                </div>
-              </div>
-
-              ${n ? N`
-                    <div class="rule-body">
-                      <ha-form
-                        .hass=${this.hass}
-                        .data=${p}
-                        .schema=${this.getRuleSchema(a, i.defaultIcon, o, f)}
-                        .computeLabel=${this.computeLabel}
-                        .computeHelper=${this.computeHelper}
-                        @value-changed=${(e) => this.onRuleFormChanged(t, e)}
-                      ></ha-form>
-                    </div>
-                  ` : F}
-            </div>
-          `;
+			}, m = [a.length === 0 ? "No entity selected" : a.length === 1 ? a[0] : `${a[0]} +${a.length - 1} more`];
+			o.length > 0 && m.push(`[${o.join(", ")}]`), s !== "none" && m.push(`Chime: ${s}`);
+			let h = i.name === "CRITICAL" ? "var(--error-color, #ef4444)" : i.name === "WARNING" ? "var(--warning-color, #f59e0b)" : i.name === "SECURE" ? "var(--success-color, #22c55e)" : "var(--info-color, #03a9f4)";
+			return this.renderExpansionPanel({
+				index: t,
+				isOpen: n,
+				icon: e.icon?.trim() || i.defaultIcon,
+				iconColorVar: h,
+				badge: r,
+				badgeClass: `priority-${r.toLowerCase()}`,
+				title: `${u} (${i.name})`,
+				subtitle: m.join(" · "),
+				actions: this.renderDeleteIconButton("Remove rule", (e) => this.removeRule(t, e)),
+				content: P`
+              <ha-form
+                .hass=${this.hass}
+                .data=${p}
+                .schema=${this.getRuleSchema(a, i.defaultIcon, o, f)}
+                .computeLabel=${this.computeLabel}
+                .computeHelper=${this.computeHelper}
+                @value-changed=${(e) => this.onRuleFormChanged(t, e)}
+              ></ha-form>
+            `
+			});
 		})}
 
-        <button type="button" class="btn-primary" @click=${() => this.addRule()}>
-          + Add Alert Rule
-        </button>
+        <div class="editor-footer">
+          ${customElements.get("ha-button") ? P`
+                <ha-button appearance="filled" @click=${() => this.addRule()}>
+                  <ha-icon slot="start" icon="mdi:plus"></ha-icon>
+                  Add Alert Rule
+                </ha-button>
+              ` : P`
+                <button type="button" class="ha-btn-primary" @click=${() => this.addRule()}>
+                  <ha-icon icon="mdi:plus"></ha-icon>
+                  <span>Add Alert Rule</span>
+                </button>
+              `}
+        </div>
       </div>
     `;
 	}
 	static {
 		this.styles = o`
+    :host {
+      display: block;
+      color: var(--primary-text-color);
+      font-family: var(--ha-font-family-body, var(--mdc-typography-font-family, inherit));
+    }
+
     .editor-container {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 8px 0;
-      color: var(--primary-text-color, #f3f4f6);
+      padding: 4px 0;
     }
 
-    .rule-card {
-      background: var(--secondary-background-color, rgba(255, 255, 255, 0.04));
-      border: 1px solid var(--divider-color, rgba(255, 255, 255, 0.12));
-      border-radius: 12px;
+    ha-expansion-panel {
+      --expansion-panel-summary-padding: 0 12px;
+      --expansion-panel-content-padding: 0;
+      border-radius: var(--ha-card-border-radius, 12px);
+      background: var(--ha-card-background, var(--card-background-color, transparent));
+    }
+
+    .ha-panel {
+      background: var(--ha-card-background, var(--card-background-color, transparent));
+      border: 1px solid var(--outline-color, var(--divider-color, rgba(0, 0, 0, 0.12)));
+      border-radius: var(--ha-card-border-radius, 12px);
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
 
-    .rule-card.expanded {
-      border-color: var(--primary-color, #38bdf8);
+    .ha-panel.expanded {
+      border-color: var(--primary-color);
     }
 
-    .secure-card {
-      border-color: color-mix(
-        in srgb,
-        var(--success-color, #22c55e) 40%,
-        var(--divider-color, rgba(255, 255, 255, 0.12))
-      );
-    }
-
-    .triggered-card {
-      border-color: color-mix(
-        in srgb,
-        var(--error-color, #ef4444) 45%,
-        var(--divider-color, rgba(255, 255, 255, 0.12))
-      );
-    }
-
-    .rule-header {
+    .ha-panel-header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      user-select: none;
-    }
-
-    .rule-header.clickable {
+      padding: 8px 12px;
       cursor: pointer;
+      user-select: none;
+      gap: 8px;
     }
 
-    .rule-header.clickable:hover {
-      background: rgba(255, 255, 255, 0.03);
+    .ha-panel-header:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 4%, transparent);
     }
 
-    .rule-header-left {
+    .ha-panel-chevron {
+      color: var(--secondary-text-color);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .ha-panel-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .panel-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
       flex: 1;
+      padding: 8px 0;
     }
 
-    .rule-summary {
+    .panel-icon {
+      color: var(--secondary-text-color);
+      flex-shrink: 0;
+      --mdc-icon-size: 22px;
+    }
+
+    .panel-header-text {
       display: flex;
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      flex: 1;
     }
 
-    .rule-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rule-subtitle {
-      font-size: 0.76rem;
-      color: var(--secondary-text-color, #9ca3af);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rule-header-actions {
+    .panel-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .panel-title {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--primary-text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--secondary-text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
       flex-shrink: 0;
     }
 
-    .priority-pill {
+    .panel-content {
+      padding: 8px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ha-panel-body {
+      border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      padding-top: 14px;
+    }
+
+    .priority-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       flex-shrink: 0;
     }
 
-    .priority-p1 {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .priority-p1,
+    .badge-triggered {
+      background: color-mix(in srgb, var(--error-color, #db4437) 14%, transparent);
+      color: var(--error-color, #db4437);
     }
 
     .priority-p2 {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: color-mix(in srgb, var(--warning-color, #ffa600) 16%, transparent);
+      color: var(--warning-color, #d97706);
     }
 
     .priority-p3 {
-      background: rgba(56, 189, 248, 0.2);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: color-mix(in srgb, var(--info-color, #03a9f4) 14%, transparent);
+      color: var(--info-color, #03a9f4);
     }
 
     .priority-p4 {
-      background: rgba(148, 163, 184, 0.2);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent);
+      color: var(--secondary-text-color);
     }
 
-    .priority-secure {
-      background: rgba(34, 197, 94, 0.2);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.45);
+    .badge-secure {
+      background: color-mix(in srgb, var(--success-color, #43a047) 14%, transparent);
+      color: var(--success-color, #43a047);
     }
 
-    .priority-triggered {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .delete-icon-btn {
+      color: var(--secondary-text-color);
+      --mdc-icon-button-size: 36px;
+      --mdc-icon-size: 20px;
     }
 
-    .btn-collapse {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--primary-text-color, #f3f4f6);
-      padding: 5px 9px;
-      border-radius: 6px;
+    .delete-icon-btn:hover {
+      color: var(--error-color, #db4437);
     }
 
-    .chevron {
-      display: inline-block;
-      font-size: 0.75rem;
-      transition: transform 0.2s ease;
-    }
-
-    .chevron.open {
-      transform: rotate(180deg);
-    }
-
-    .rule-body {
-      padding: 4px 16px 16px 16px;
-      border-top: 1px solid var(--divider-color, rgba(255, 255, 255, 0.08));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    button {
-      cursor: pointer;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
+    .ha-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
       border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: var(--secondary-text-color);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--primary-color, #0284c7);
-      color: #fff;
-      padding: 10px 16px;
-      align-self: flex-start;
+    .ha-icon-btn:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
     }
 
-    .btn-danger-sm {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
+    .editor-footer {
+      display: flex;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .ha-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--ha-button-border-radius, 20px);
+      background: var(--primary-color, #03a9f4);
+      color: var(--text-primary-color, #ffffff);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      transition: filter 0.15s ease;
+    }
+
+    .ha-btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .ha-btn-primary ha-icon {
+      --mdc-icon-size: 18px;
+    }
+
+    .ha-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary-text-color);
+      border: 1px solid var(--outline-color, var(--divider-color, rgba(0, 0, 0, 0.16)));
+      border-radius: 16px;
       padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
     }
 
-    .btn-secondary-sm {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--primary-text-color, #f3f4f6);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
+    .ha-action-btn:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 6%, transparent);
+    }
+
+    .ha-action-btn.primary {
+      color: var(--primary-color, #03a9f4);
+      border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent);
+    }
+
+    .ha-action-btn.primary:hover {
+      background: color-mix(in srgb, var(--primary-color, #03a9f4) 10%, transparent);
+    }
+
+    .ha-action-btn ha-icon {
+      --mdc-icon-size: 16px;
     }
 
     .passcodes-section {
@@ -2047,9 +2138,9 @@ var Ne = {
       flex-direction: column;
       gap: 10px;
       padding: 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--ha-card-border-radius, 8px);
+      background: var(--secondary-background-color, color-mix(in srgb, var(--primary-text-color) 4%, transparent));
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
     }
 
     .passcodes-header {
@@ -2069,20 +2160,20 @@ var Ne = {
     }
 
     .passcodes-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary-text-color, #f3f4f6);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary-text-color);
     }
 
     .passcodes-hint {
-      font-size: 0.74rem;
-      color: var(--secondary-text-color, #94a3b8);
+      font-size: 12px;
+      color: var(--secondary-text-color);
     }
 
     .passcodes-header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .passcodes-list {
@@ -2099,17 +2190,23 @@ var Ne = {
 
     .passcode-input {
       flex: 1;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(0, 0, 0, 0.25);
-      color: var(--primary-text-color, #f3f4f6);
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.2));
+      background: var(--card-background-color, var(--primary-background-color, transparent));
+      color: var(--primary-text-color);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .passcode-input:focus {
+      outline: none;
+      border-color: var(--primary-color, #03a9f4);
     }
   `;
 	}
 };
-X([U({ attribute: !1 })], Q.prototype, "hass", void 0), X([W()], Q.prototype, "config", void 0), X([W()], Q.prototype, "expandedRuleIndex", void 0), X([W()], Q.prototype, "revealPasscodes", void 0), Q = X([Ce("guardian-alerts-card-editor")], Q);
+X([Te({ attribute: !1 })], Q.prototype, "hass", void 0), X([W()], Q.prototype, "config", void 0), X([W()], Q.prototype, "expandedRuleIndex", void 0), X([W()], Q.prototype, "revealPasscodes", void 0), Q = X([Se("guardian-alerts-card-editor")], Q);
 // src/guardian-alerts-card.ts
 var Re = {
 	P1: 1,
@@ -2123,7 +2220,7 @@ window.customCards = window.customCards || [], window.customCards.some((e) => e.
 	description: "Origami-styled security & status alert banners with multi-entity monitoring, chime notifications, last-changed badge, and on-hold snooze/dismiss.",
 	preview: !0
 });
-var $ = class extends H {
+var $ = class extends U {
 	constructor(...e) {
 		super(...e), this.holdMenuKey = null, this.keypadOpen = !1, this.disarmKeypadOpen = !0, this.keypadCode = "", this.keypadFeedback = null, this.armDelayRemaining = 0, this.armDelayMode = null, this.isHolding = !1, this.activeEntryKeys = /* @__PURE__ */ new Set(), this.matchedSinceMap = /* @__PURE__ */ new Map(), this.durationTimers = /* @__PURE__ */ new Map(), this.dismissedEntryKeys = /* @__PURE__ */ new Set(), this.snoozedUntilMap = /* @__PURE__ */ new Map(), this.snoozeTimers = /* @__PURE__ */ new Map(), this.hasInitializedStates = !1, this.wasAlarmTriggered = !1, this.handleVisibilityOrFocus = () => {
 			document.visibilityState !== "hidden" && (this.evaluateRules(), this.requestUpdate());
@@ -2429,33 +2526,45 @@ var $ = class extends H {
 		};
 	}
 	async handleKeypadAction(e) {
-		let t = this.config?.default_alert?.keypad, n = t?.entity?.trim(), r = this.getKeypadStateInfo(n);
-		if (!n) {
-			this.keypadCode = "", this.setKeypadFeedback("error", "Set alarm entity in card settings");
+		let t = this.config?.default_alert?.keypad, n = t?.entity?.trim(), r = t?.arm_automation?.trim(), i = t?.away_automation?.trim(), a = e === "away" && i || r, o = this.getKeypadStateInfo(n);
+		if (!a && !n) {
+			this.keypadCode = "", this.setKeypadFeedback("error", "Select an arm automation in card settings");
 			return;
 		}
 		if (this.armDelayRemaining > 0) {
 			this.cancelArmDelay("Arming cancelled");
 			return;
 		}
-		if (r.isAlarmPanel && r.codeFormat && r.codeArmRequired && !this.keypadCode) {
+		if (!a && o.isAlarmPanel && o.codeFormat && o.codeArmRequired && !this.keypadCode) {
 			this.setKeypadFeedback("error", "Enter passcode");
 			return;
 		}
-		let i = Math.max(0, Math.floor(Number(t?.arm_delay || 0)));
-		if (i > 0) {
+		let s = Math.max(0, Math.floor(Number(t?.arm_delay || 0)));
+		if (s > 0) {
 			let r = this.keypadCode;
-			this.keypadCode = "", this.keypadFeedback = null, this.armDelayMode = e, this.armDelayRemaining = i, this.armDelayInterval = window.setInterval(() => {
+			this.keypadCode = "", this.keypadFeedback = null, this.armDelayMode = e, this.armDelayRemaining = s, this.armDelayInterval = window.setInterval(() => {
 				if (this.armDelayRemaining <= 1) {
 					let i = this.armDelayMode || e;
-					this.cancelArmDelay(), this.executeKeypadService(i, n, r, t?.chime);
+					this.cancelArmDelay(), this.executeKeypadAction(i, a, n, r, t?.chime);
 				} else --this.armDelayRemaining;
 			}, 1e3);
-		} else await this.executeKeypadService(e, n, this.keypadCode, t?.chime);
+		} else await this.executeKeypadAction(e, a, n, this.keypadCode, t?.chime);
 	}
 	async handleDisarmAction(e) {
-		let t = this.config?.triggered_alarm, n = e?.trim() || t?.entity?.trim() || this.config?.default_alert?.keypad?.entity?.trim(), r = this.getKeypadStateInfo(n), i = (t?.passcodes || []).map((e) => String(e).replace(/\D/g, "").slice(0, 4)).filter((e) => e.length > 0);
-		i.length > 0 && !i.includes(this.keypadCode) ? (this.keypadCode = "", this.setKeypadFeedback("error", "Invalid passcode")) : i.length === 0 && r.isAlarmPanel && r.codeFormat && !this.keypadCode ? this.setKeypadFeedback("error", "Enter passcode") : n ? (this.armDelayRemaining > 0 && this.cancelArmDelay(), await this.executeKeypadService("disarm", n, this.keypadCode, t?.chime)) : (this.keypadCode = "", this.setKeypadFeedback("error", "Set alarm entity in Triggered Alarm settings"));
+		let t = this.config?.triggered_alarm, n = t?.disarm_automation?.trim(), r = e?.trim() || t?.entity?.trim() || this.config?.default_alert?.keypad?.entity?.trim(), i = this.getKeypadStateInfo(r), a = (t?.passcodes || []).map((e) => String(e).replace(/\D/g, "").slice(0, 4)).filter((e) => e.length > 0);
+		a.length > 0 && !a.includes(this.keypadCode) ? (this.keypadCode = "", this.setKeypadFeedback("error", "Invalid passcode")) : a.length === 0 && !n && i.isAlarmPanel && i.codeFormat && !this.keypadCode ? this.setKeypadFeedback("error", "Enter passcode") : !n && !r ? (this.keypadCode = "", this.setKeypadFeedback("error", "Select a disarm automation in Triggered Alarm settings")) : (this.armDelayRemaining > 0 && this.cancelArmDelay(), await this.executeKeypadAction("disarm", n, r, this.keypadCode, t?.chime));
+	}
+	async executeKeypadAction(e, t, n, r, i) {
+		if (t) {
+			let e = i ?? this.config?.default_alert?.keypad?.chime;
+			try {
+				await this.hass.callService("automation", "trigger", { entity_id: t }), e && e !== "none" && Y(e), this.closeKeypad();
+			} catch (e) {
+				this.keypadCode = "";
+				let t = e && typeof e == "object" && "message" in e && typeof e.message == "string" ? e.message : "Failed to run automation";
+				this.setKeypadFeedback("error", t);
+			}
+		} else n && await this.executeKeypadService(e, n, r, i);
 	}
 	async executeKeypadService(e, t, n, r) {
 		let i = r ?? this.config?.default_alert?.keypad?.chime, a = e === "arm" ? "armed" : e === "away" ? "away" : "disarmed", o = t.split(".")[0], s = e === "arm" || e === "away";
@@ -2488,7 +2597,7 @@ var $ = class extends H {
 		}
 	}
 	renderKeypadGrid() {
-		return N`
+		return P`
       <div class="keypad-grid">
         ${[
 			"1",
@@ -2500,7 +2609,7 @@ var $ = class extends H {
 			"7",
 			"8",
 			"9"
-		].map((e) => N`
+		].map((e) => P`
             <button
               type="button"
               class="keypad-key"
@@ -2536,8 +2645,8 @@ var $ = class extends H {
     `;
 	}
 	renderKeypadDropdown() {
-		let e = (this.config?.default_alert?.keypad)?.entity?.trim(), t = this.getKeypadStateInfo(e), n = "•".repeat(this.keypadCode.length), r = t.isAlarmPanel && !!t.codeFormat && t.codeArmRequired, i = this.armDelayRemaining === 0 && r;
-		return N`
+		let e = this.config?.default_alert?.keypad, t = e?.entity?.trim(), n = e?.arm_automation?.trim(), r = e?.away_automation?.trim(), i = this.getKeypadStateInfo(t), a = "•".repeat(this.keypadCode.length), o = !!n || !r && i.supportsArmHome, s = !!r || !n && i.supportsArmAway, c = !n && !r && i.isAlarmPanel && !!i.codeFormat && i.codeArmRequired, l = this.armDelayRemaining === 0 && c;
+		return P`
       <div
         class="keypad-dropdown"
         @pointerdown=${(e) => e.stopPropagation()}
@@ -2546,22 +2655,22 @@ var $ = class extends H {
       >
         <div class="keypad-status-bar">
           <div class="keypad-code-display ${this.keypadFeedback?.type === "error" ? "error" : ""}">
-            ${this.keypadCode.length > 0 ? N`<span class="keypad-dots">${n}</span>` : N`<span class="keypad-placeholder">
-                  ${r ? "Enter code to arm" : "Select Arm or Away"}
+            ${this.keypadCode.length > 0 ? P`<span class="keypad-dots">${a}</span>` : P`<span class="keypad-placeholder">
+                  ${c ? "Enter code to arm" : o && s ? "Select Arm or Away" : "Ready to arm"}
                 </span>`}
           </div>
-          ${this.armDelayRemaining > 0 ? N`
+          ${this.armDelayRemaining > 0 ? P`
                 <span class="keypad-feedback arming">
                   ${this.armDelayMode === "away" ? "Away" : "Arming"} in ${this.armDelayRemaining}s
                 </span>
-              ` : this.keypadFeedback ? N`
+              ` : this.keypadFeedback ? P`
                   <span class="keypad-feedback ${this.keypadFeedback.type}">
                     ${this.keypadFeedback.text}
                   </span>
-                ` : t.formattedState === void 0 ? F : N`<span class="keypad-entity-state">${t.formattedState}</span>`}
+                ` : i.formattedState === void 0 ? I : P`<span class="keypad-entity-state">${i.formattedState}</span>`}
         </div>
 
-        ${this.armDelayRemaining > 0 ? N`
+        ${this.armDelayRemaining > 0 ? P`
               <div class="keypad-actions single">
                 <button
                   type="button"
@@ -2572,9 +2681,9 @@ var $ = class extends H {
                   <span>Cancel (${this.armDelayRemaining}s)</span>
                 </button>
               </div>
-            ` : N`
-              <div class="keypad-actions ${t.supportsArmHome && t.supportsArmAway ? "" : "single"}">
-                ${t.supportsArmHome ? N`
+            ` : P`
+              <div class="keypad-actions ${o && s ? "" : "single"}">
+                ${o ? P`
                       <button
                         type="button"
                         class="keypad-action-btn keypad-arm-btn"
@@ -2583,8 +2692,8 @@ var $ = class extends H {
                         <ha-icon icon="mdi:shield-lock"></ha-icon>
                         <span>Arm</span>
                       </button>
-                    ` : F}
-                ${t.supportsArmAway ? N`
+                    ` : I}
+                ${s ? P`
                       <button
                         type="button"
                         class="keypad-action-btn keypad-away-btn"
@@ -2593,17 +2702,17 @@ var $ = class extends H {
                         <ha-icon icon="mdi:home-export-outline"></ha-icon>
                         <span>Away</span>
                       </button>
-                    ` : F}
+                    ` : I}
               </div>
             `}
 
-        ${i ? this.renderKeypadGrid() : F}
+        ${l ? this.renderKeypadGrid() : I}
       </div>
     `;
 	}
 	renderDisarmKeypadDropdown(e) {
-		let t = this.config?.triggered_alarm, n = this.getKeypadStateInfo(e), r = (t?.passcodes || []).some((e) => String(e).trim().length > 0), i = "•".repeat(this.keypadCode.length), a = r || n.isAlarmPanel && !!n.codeFormat;
-		return N`
+		let t = this.config?.triggered_alarm, n = t?.disarm_automation?.trim(), r = this.getKeypadStateInfo(e), i = (t?.passcodes || []).some((e) => String(e).trim().length > 0), a = "•".repeat(this.keypadCode.length), o = i || !n && r.isAlarmPanel && !!r.codeFormat;
+		return P`
       <div
         class="keypad-dropdown"
         @pointerdown=${(e) => e.stopPropagation()}
@@ -2612,15 +2721,15 @@ var $ = class extends H {
       >
         <div class="keypad-status-bar">
           <div class="keypad-code-display ${this.keypadFeedback?.type === "error" ? "error" : ""}">
-            ${this.keypadCode.length > 0 ? N`<span class="keypad-dots">${i}</span>` : N`<span class="keypad-placeholder">
-                  ${a ? "Enter code to disarm" : "Ready to disarm"}
+            ${this.keypadCode.length > 0 ? P`<span class="keypad-dots">${a}</span>` : P`<span class="keypad-placeholder">
+                  ${o ? "Enter code to disarm" : "Ready to disarm"}
                 </span>`}
           </div>
-          ${this.keypadFeedback ? N`
+          ${this.keypadFeedback ? P`
                 <span class="keypad-feedback ${this.keypadFeedback.type}">
                   ${this.keypadFeedback.text}
                 </span>
-              ` : n.formattedState === void 0 ? F : N`<span class="keypad-entity-state">${n.formattedState}</span>`}
+              ` : r.formattedState === void 0 ? I : P`<span class="keypad-entity-state">${r.formattedState}</span>`}
         </div>
 
         <div class="keypad-actions single">
@@ -2634,12 +2743,12 @@ var $ = class extends H {
           </button>
         </div>
 
-        ${a ? this.renderKeypadGrid() : F}
+        ${o ? this.renderKeypadGrid() : I}
       </div>
     `;
 	}
 	render() {
-		if (!this.hass || !this.config) return F;
+		if (!this.hass || !this.config) return I;
 		let e = [];
 		(this.config.alerts || []).forEach((t, n) => {
 			let r = this.getMonitoredEntities(t);
@@ -2705,14 +2814,14 @@ var $ = class extends H {
 		});
 		if (c && d) t = [_(), ...t];
 		else if (t.length === 0) {
-			if (!o) return F;
+			if (!o) return I;
 			t = r && m ? [g()] : [h()];
 		}
-		return N`
+		return P`
       <div class="card-container">
         ${t.map(({ kind: e, rule: t, index: n, entityId: i, key: o }) => {
-			let s = G(t.template || t.severity), c = t.icon?.trim() || s.defaultIcon, d = n === null ? null : (t.priority || "P2").toUpperCase(), m = d ? `${d} · ${s.name}` : s.name, h = n === null ? null : this.formatLastChanged(i), g = o !== null && this.holdMenuKey === o, _ = e === "secure", v = e === "armed", y = e === "triggered", b = _ && r, x = v && r, S = _ ? a : v ? p : y ? u : void 0, C = S?.formattedState, w = S?.isArmed ?? !1, ee = (S?.isArming ?? !1) || (S?.isPendingOrTriggered ?? !1);
-			return N`
+			let s = G(t.template || t.severity), c = t.icon?.trim() || s.defaultIcon, d = n === null ? null : (t.priority || "P2").toUpperCase(), m = d ? `${d} · ${s.name}` : s.name, h = n === null ? null : this.formatLastChanged(i), g = o !== null && this.holdMenuKey === o, _ = e === "secure", v = e === "armed", y = e === "triggered", b = _ && r, x = v && r, S = _ ? a : v ? p : y ? u : void 0, C = S?.formattedState, w = S?.isArmed ?? !1, T = (S?.isArming ?? !1) || (S?.isPendingOrTriggered ?? !1);
+			return P`
             <div class="banner-wrapper ${(b || x) && this.keypadOpen || y && this.disarmKeypadOpen ? "keypad-open" : ""}">
               <div
                 class="banner template-${s.name.toLowerCase()}"
@@ -2730,32 +2839,32 @@ var $ = class extends H {
                 <div class="content">
                   <div class="badge-row">
                     <span class="badge">${m}</span>
-                    ${h ? N`
+                    ${h ? P`
                           <span
                             class="last-changed-badge"
                             title="Last changed: ${h.full}"
                           >
                             🕒 ${h.relative}
                           </span>
-                        ` : F}
+                        ` : I}
                   </div>
                   <span class="message">${this.formatMessage(t, i)}</span>
                 </div>
 
-                ${_ && (b || this.armDelayRemaining > 0 || C !== void 0) || v || y ? N`
+                ${_ && (b || this.armDelayRemaining > 0 || C !== void 0) || v || y ? P`
                       <div class="secure-right-controls">
-                        ${_ && this.armDelayRemaining > 0 ? N`
+                        ${_ && this.armDelayRemaining > 0 ? P`
                               <span class="alarm-status-badge arming">
                                 ⏳ Arming in ${this.armDelayRemaining}s
                               </span>
-                            ` : C === void 0 ? F : N`
+                            ` : C === void 0 ? I : P`
                                 <span
-                                  class="alarm-status-badge ${ee ? "arming" : w ? "armed" : "disarmed"}"
+                                  class="alarm-status-badge ${T ? "arming" : w ? "armed" : "disarmed"}"
                                 >
                                   ${S?.isArming ? "⏳" : S?.isPendingOrTriggered ? "⚠️" : w ? "🔒" : "🔓"} ${C}
                                 </span>
                               `}
-                        ${b || x ? N`
+                        ${b || x ? P`
                               <button
                                 type="button"
                                 class="keypad-toggle-btn ${this.keypadOpen ? "active" : ""}"
@@ -2768,7 +2877,7 @@ var $ = class extends H {
                               >
                                 <ha-icon icon="mdi:dialpad"></ha-icon>
                               </button>
-                            ` : y ? N`
+                            ` : y ? P`
                                 <button
                                   type="button"
                                   class="keypad-toggle-btn ${this.disarmKeypadOpen ? "active" : ""}"
@@ -2781,11 +2890,11 @@ var $ = class extends H {
                                 >
                                   <ha-icon icon="mdi:dialpad"></ha-icon>
                                 </button>
-                              ` : F}
+                              ` : I}
                       </div>
-                    ` : F}
+                    ` : I}
 
-                ${g && o ? N`
+                ${g && o ? P`
                       <div
                         class="hold-menu-overlay"
                         @pointerdown=${(e) => e.stopPropagation()}
@@ -2817,12 +2926,12 @@ var $ = class extends H {
                           </button>
                         </div>
                       </div>
-                    ` : F}
+                    ` : I}
 
                 <span class="bottom-ribbon" aria-hidden="true"></span>
               </div>
 
-              ${b && this.keypadOpen ? this.renderKeypadDropdown() : x && this.keypadOpen || y && this.disarmKeypadOpen ? this.renderDisarmKeypadDropdown(v ? f : l) : F}
+              ${b && this.keypadOpen ? this.renderKeypadDropdown() : x && this.keypadOpen || y && this.disarmKeypadOpen ? this.renderDisarmKeypadDropdown(v ? f : l) : I}
             </div>
           `;
 		})}
@@ -3109,5 +3218,5 @@ var $ = class extends H {
 		];
 	}
 };
-X([U({ attribute: !1 })], $.prototype, "hass", void 0), X([W()], $.prototype, "config", void 0), X([W()], $.prototype, "holdMenuKey", void 0), X([W()], $.prototype, "keypadOpen", void 0), X([W()], $.prototype, "disarmKeypadOpen", void 0), X([W()], $.prototype, "keypadCode", void 0), X([W()], $.prototype, "keypadFeedback", void 0), X([W()], $.prototype, "armDelayRemaining", void 0), X([W()], $.prototype, "armDelayMode", void 0), $ = X([Ce("guardian-alerts-card")], $);
+X([Te({ attribute: !1 })], $.prototype, "hass", void 0), X([W()], $.prototype, "config", void 0), X([W()], $.prototype, "holdMenuKey", void 0), X([W()], $.prototype, "keypadOpen", void 0), X([W()], $.prototype, "disarmKeypadOpen", void 0), X([W()], $.prototype, "keypadCode", void 0), X([W()], $.prototype, "keypadFeedback", void 0), X([W()], $.prototype, "armDelayRemaining", void 0), X([W()], $.prototype, "armDelayMode", void 0), $ = X([Se("guardian-alerts-card")], $);
 export { $ as GuardianAlertsCard };

@@ -413,9 +413,21 @@ export class GuardianAlertsCardEditor extends LitElement {
       if (keypadEnabled) {
         schema.push(
           {
+            name: 'keypad_arm_automation',
+            label: 'Set Alarm (Arm) Automation',
+            helper: 'Existing Home Assistant automation to run when setting/arming the alarm',
+            selector: { entity: { domain: 'automation' } },
+          },
+          {
+            name: 'keypad_away_automation',
+            label: 'Arm Away Automation (Optional)',
+            helper: 'Optional automation to run when Away is pressed (uses Arm automation if blank)',
+            selector: { entity: { domain: 'automation' } },
+          },
+          {
             name: 'keypad_entity',
-            label: 'Alarm Control Panel Entity',
-            helper: 'Home Assistant alarm_control_panel entity (e.g. alarm_control_panel.home_alarm) for Arm Home and Arm Away',
+            label: 'Alarm Status Entity (Optional)',
+            helper: 'Optional alarm_control_panel entity to display live status (Disarmed / Armed) and switch to Armed view',
             selector: { entity: { domain: 'alarm_control_panel' } },
           },
           {
@@ -465,9 +477,15 @@ export class GuardianAlertsCardEditor extends LitElement {
     if (enabled) {
       schema.push(
         {
+          name: 'triggered_disarm_automation',
+          label: 'Disable Alarm (Disarm) Automation',
+          helper: 'Existing Home Assistant automation to run when disabling/disarming the alarm',
+          selector: { entity: { domain: 'automation' } },
+        },
+        {
           name: 'triggered_entity',
-          label: 'Alarm Control Panel Entity',
-          helper: 'Home Assistant alarm_control_panel entity to monitor for triggered state and disarm (defaults to Secure Card keypad entity if blank)',
+          label: 'Alarm Status Entity (Optional)',
+          helper: 'Optional alarm_control_panel entity to monitor for triggered state (defaults to Secure Card status entity if blank)',
           selector: { entity: { domain: 'alarm_control_panel' } },
         },
         {
@@ -649,6 +667,18 @@ export class GuardianAlertsCardEditor extends LitElement {
       delete nextKeypad.entity;
     }
 
+    if (value.keypad_arm_automation && String(value.keypad_arm_automation).trim() !== '') {
+      nextKeypad.arm_automation = String(value.keypad_arm_automation).trim();
+    } else {
+      delete nextKeypad.arm_automation;
+    }
+
+    if (value.keypad_away_automation && String(value.keypad_away_automation).trim() !== '') {
+      nextKeypad.away_automation = String(value.keypad_away_automation).trim();
+    } else {
+      delete nextKeypad.away_automation;
+    }
+
     const nextDefaultAlert: DefaultAlertConfig = {
       ...(this.config.default_alert || {}),
       template: (value.template || 'SECURE') as AlertSeverity,
@@ -692,6 +722,12 @@ export class GuardianAlertsCardEditor extends LitElement {
       nextTriggered.entity = String(value.triggered_entity).trim();
     } else {
       delete nextTriggered.entity;
+    }
+
+    if (value.triggered_disarm_automation && String(value.triggered_disarm_automation).trim() !== '') {
+      nextTriggered.disarm_automation = String(value.triggered_disarm_automation).trim();
+    } else {
+      delete nextTriggered.disarm_automation;
     }
 
     this.emitConfigChanged({
@@ -862,6 +898,111 @@ export class GuardianAlertsCardEditor extends LitElement {
     });
   }
 
+  private renderExpansionPanel(options: {
+    index: number;
+    isOpen: boolean;
+    icon: string;
+    iconColorVar?: string;
+    badge?: string;
+    badgeClass?: string;
+    title: string;
+    subtitle?: string;
+    actions?: unknown;
+    content: unknown;
+  }) {
+    const {
+      index,
+      isOpen,
+      icon,
+      iconColorVar,
+      badge,
+      badgeClass,
+      title,
+      subtitle,
+      actions,
+      content,
+    } = options;
+
+    const headerContent = html`
+      <div slot="header" class="panel-header">
+        <ha-icon
+          class="panel-icon"
+          .icon=${icon}
+          style=${iconColorVar ? `color: ${iconColorVar};` : ''}
+        ></ha-icon>
+        <div class="panel-header-text">
+          <div class="panel-title-row">
+            ${badge ? html`<span class="priority-badge ${badgeClass || ''}">${badge}</span>` : nothing}
+            <span class="panel-title">${title}</span>
+          </div>
+          ${subtitle ? html`<span class="panel-subtitle">${subtitle}</span>` : nothing}
+        </div>
+        ${actions
+          ? html`<div class="panel-actions" @click=${(ev: Event) => ev.stopPropagation()}>${actions}</div>`
+          : nothing}
+      </div>
+    `;
+
+    if (customElements.get('ha-expansion-panel')) {
+      return html`
+        <ha-expansion-panel
+          outlined
+          .expanded=${isOpen}
+          @expanded-changed=${(ev: CustomEvent) => {
+            const nextExpanded = Boolean(ev.detail?.expanded);
+            if (nextExpanded && this.expandedRuleIndex !== index) {
+              this.expandedRuleIndex = index;
+            } else if (!nextExpanded && this.expandedRuleIndex === index) {
+              this.expandedRuleIndex = null;
+            }
+          }}
+        >
+          ${headerContent}
+          <div class="panel-content">${isOpen ? content : nothing}</div>
+        </ha-expansion-panel>
+      `;
+    }
+
+    return html`
+      <div class="ha-panel ${isOpen ? 'expanded' : ''}">
+        <div class="ha-panel-header" @click=${() => this.toggleAccordion(index)}>
+          ${headerContent}
+          <ha-icon
+            class="ha-panel-chevron ${isOpen ? 'open' : ''}"
+            icon="mdi:chevron-down"
+          ></ha-icon>
+        </div>
+        ${isOpen ? html`<div class="panel-content ha-panel-body">${content}</div>` : nothing}
+      </div>
+    `;
+  }
+
+  private renderDeleteIconButton(title: string, onClick: (ev: Event) => void) {
+    if (customElements.get('ha-icon-button')) {
+      return html`
+        <ha-icon-button
+          class="delete-icon-btn"
+          .label=${title}
+          title=${title}
+          @click=${onClick}
+        >
+          <ha-icon icon="mdi:delete-outline"></ha-icon>
+        </ha-icon-button>
+      `;
+    }
+    return html`
+      <button
+        type="button"
+        class="ha-icon-btn delete-icon-btn"
+        title=${title}
+        aria-label=${title}
+        @click=${onClick}
+      >
+        <ha-icon icon="mdi:delete-outline"></ha-icon>
+      </button>
+    `;
+  }
+
   protected render() {
     if (!this.config) return nothing;
 
@@ -875,6 +1016,8 @@ export class GuardianAlertsCardEditor extends LitElement {
       template: (this.config.default_alert?.template || 'SECURE').toUpperCase(),
       icon: this.config.default_alert?.icon || 'mdi:shield-check',
       keypad_enabled: keypadEnabled,
+      keypad_arm_automation: keypadCfg?.arm_automation || '',
+      keypad_away_automation: keypadCfg?.away_automation || '',
       keypad_entity: keypadCfg?.entity || '',
       keypad_arm_delay: Math.max(0, Math.floor(Number(keypadCfg?.arm_delay ?? 0))),
       keypad_chime: normalizeChimeType(keypadCfg?.chime),
@@ -886,6 +1029,7 @@ export class GuardianAlertsCardEditor extends LitElement {
     const isTriggeredOpen = this.expandedRuleIndex === -2;
     const triggeredAlarmData = {
       triggered_enabled: triggeredEnabled,
+      triggered_disarm_automation: triggeredCfg?.disarm_automation || '',
       triggered_entity: triggeredCfg?.entity || '',
       triggered_message: triggeredCfg?.message ?? 'Alarm Triggered',
       triggered_template: (triggeredCfg?.template || 'CRITICAL').toUpperCase(),
@@ -893,154 +1037,127 @@ export class GuardianAlertsCardEditor extends LitElement {
       triggered_chime: normalizeChimeType(triggeredCfg?.chime),
     };
 
+    const defaultSubtitleParts = [showDefault ? 'Enabled' : 'Disabled'];
+    if (showDefault && keypadEnabled) {
+      defaultSubtitleParts.push(
+        keypadCfg?.arm_automation ? `Arm: ${keypadCfg.arm_automation}` : 'Keypad enabled'
+      );
+    }
+
+    const triggeredSubtitleParts = [triggeredEnabled ? 'Enabled' : 'Disabled'];
+    if (triggeredEnabled && triggeredCfg?.disarm_automation) {
+      triggeredSubtitleParts.push(`Disarm: ${triggeredCfg.disarm_automation}`);
+    }
+
     return html`
       <div class="editor-container">
         <!-- Default "All Secured" Rule Card (Collapsible) -->
-        <div class="rule-card secure-card">
-          <div
-            class="rule-header clickable"
-            @click=${() => this.toggleAccordion(-1)}
-          >
-            <div class="rule-header-left">
-              <span class="priority-pill priority-secure">DEFAULT</span>
-              <span class="rule-title">
-                🛡️ ${defaultAlertData.message || 'All Secured'} (${showDefault ? 'Enabled' : 'Disabled'})
-              </span>
-            </div>
-            <div class="rule-header-actions">
-              <button
-                type="button"
-                class="btn-collapse"
-                title=${isDefaultOpen ? 'Collapse' : 'Expand'}
-              >
-                <span class="chevron ${isDefaultOpen ? 'open' : ''}">▼</span>
-              </button>
-            </div>
-          </div>
-
-          ${isDefaultOpen
-            ? html`
-                <div class="rule-body">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${defaultAlertData}
-                    .schema=${this.getDefaultAlertSchema(showDefault, keypadEnabled)}
-                    .computeLabel=${this.computeLabel}
-                    .computeHelper=${this.computeHelper}
-                    @value-changed=${(ev: CustomEvent) => this.onDefaultAlertFormChanged(ev)}
-                  ></ha-form>
-                </div>
-              `
-            : nothing}
-        </div>
+        ${this.renderExpansionPanel({
+          index: -1,
+          isOpen: isDefaultOpen,
+          icon: defaultAlertData.icon || 'mdi:shield-check',
+          iconColorVar: 'var(--success-color, #22c55e)',
+          badge: 'DEFAULT',
+          badgeClass: 'badge-secure',
+          title: defaultAlertData.message || 'All Secured',
+          subtitle: defaultSubtitleParts.join(' · '),
+          content: html`
+            <ha-form
+              .hass=${this.hass}
+              .data=${defaultAlertData}
+              .schema=${this.getDefaultAlertSchema(showDefault, keypadEnabled)}
+              .computeLabel=${this.computeLabel}
+              .computeHelper=${this.computeHelper}
+              @value-changed=${(ev: CustomEvent) => this.onDefaultAlertFormChanged(ev)}
+            ></ha-form>
+          `,
+        })}
 
         <!-- Triggered Alarm Disarm Card (Collapsible) -->
-        <div class="rule-card triggered-card">
-          <div
-            class="rule-header clickable"
-            @click=${() => this.toggleAccordion(-2)}
-          >
-            <div class="rule-header-left">
-              <span class="priority-pill priority-triggered">TRIGGERED</span>
-              <span class="rule-title">
-                🚨 ${triggeredAlarmData.triggered_message || 'Alarm Triggered'} (${triggeredEnabled ? 'Enabled' : 'Disabled'})
-              </span>
-            </div>
-            <div class="rule-header-actions">
-              <button
-                type="button"
-                class="btn-collapse"
-                title=${isTriggeredOpen ? 'Collapse' : 'Expand'}
-              >
-                <span class="chevron ${isTriggeredOpen ? 'open' : ''}">▼</span>
-              </button>
-            </div>
-          </div>
+        ${this.renderExpansionPanel({
+          index: -2,
+          isOpen: isTriggeredOpen,
+          icon: triggeredAlarmData.triggered_icon || 'mdi:shield-alert',
+          iconColorVar: 'var(--error-color, #ef4444)',
+          badge: 'TRIGGERED',
+          badgeClass: 'badge-triggered',
+          title: triggeredAlarmData.triggered_message || 'Alarm Triggered',
+          subtitle: triggeredSubtitleParts.join(' · '),
+          content: html`
+            <ha-form
+              .hass=${this.hass}
+              .data=${triggeredAlarmData}
+              .schema=${this.getTriggeredAlarmSchema(triggeredEnabled)}
+              .computeLabel=${this.computeLabel}
+              .computeHelper=${this.computeHelper}
+              @value-changed=${(ev: CustomEvent) => this.onTriggeredAlarmFormChanged(ev)}
+            ></ha-form>
 
-          ${isTriggeredOpen
-            ? html`
-                <div class="rule-body">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${triggeredAlarmData}
-                    .schema=${this.getTriggeredAlarmSchema(triggeredEnabled)}
-                    .computeLabel=${this.computeLabel}
-                    .computeHelper=${this.computeHelper}
-                    @value-changed=${(ev: CustomEvent) => this.onTriggeredAlarmFormChanged(ev)}
-                  ></ha-form>
+            ${triggeredEnabled
+              ? html`
+                  <div class="passcodes-section">
+                    <div class="passcodes-header">
+                      <div class="passcodes-title-group">
+                        <span class="passcodes-title">Disarm Passcodes</span>
+                        <span class="passcodes-hint">
+                          Optional local passcodes (numbers only, max 4 digits) required to disarm. Leave empty to disarm without a card passcode.
+                        </span>
+                      </div>
+                      <div class="passcodes-header-actions">
+                        <button
+                          type="button"
+                          class="ha-action-btn"
+                          @click=${() => (this.revealPasscodes = !this.revealPasscodes)}
+                        >
+                          <ha-icon icon=${this.revealPasscodes ? 'mdi:eye-off' : 'mdi:eye'}></ha-icon>
+                          <span>${this.revealPasscodes ? 'Hide' : 'Show'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="ha-action-btn primary"
+                          @click=${() => this.addPasscode()}
+                        >
+                          <ha-icon icon="mdi:plus"></ha-icon>
+                          <span>Add Passcode</span>
+                        </button>
+                      </div>
+                    </div>
 
-                  ${triggeredEnabled
-                    ? html`
-                        <div class="passcodes-section">
-                          <div class="passcodes-header">
-                            <div class="passcodes-title-group">
-                              <span class="passcodes-title">Disarm Passcodes</span>
-                              <span class="passcodes-hint">
-                                Optional local passcodes (numbers only, max 4 digits) required to disarm when the alarm is triggered. Leave empty to use your alarm_control_panel's own code or disarm without a card passcode.
-                              </span>
-                            </div>
-                            <div class="passcodes-header-actions">
-                              <button
-                                type="button"
-                                class="btn-secondary-sm"
-                                @click=${() => (this.revealPasscodes = !this.revealPasscodes)}
-                              >
-                                ${this.revealPasscodes ? 'Hide' : 'Show'}
-                              </button>
-                              <button
-                                type="button"
-                                class="btn-secondary-sm"
-                                @click=${() => this.addPasscode()}
-                              >
-                                + Add Passcode
-                              </button>
-                            </div>
-                          </div>
-
-                          ${passcodes.length > 0
-                            ? html`
-                                <div class="passcodes-list">
-                                  ${passcodes.map(
-                                    (code, idx) => html`
-                                      <div class="passcode-row">
-                                        <input
-                                          class="passcode-input"
-                                          type=${this.revealPasscodes ? 'text' : 'password'}
-                                          inputmode="numeric"
-                                          pattern="[0-9]*"
-                                          maxlength="4"
-                                          placeholder="4-digit PIN #${idx + 1}"
-                                          .value=${code}
-                                          @input=${(ev: Event) => {
-                                            const input = ev.target as HTMLInputElement;
-                                            const sanitized = input.value.replace(/\D/g, '').slice(0, 4);
-                                            if (input.value !== sanitized) {
-                                              input.value = sanitized;
-                                            }
-                                            this.updatePasscode(idx, sanitized);
-                                          }}
-                                        />
-                                        <button
-                                          type="button"
-                                          class="btn-danger-sm"
-                                          title="Remove passcode"
-                                          @click=${() => this.removePasscode(idx)}
-                                        >
-                                          Remove
-                                        </button>
-                                      </div>
-                                    `
-                                  )}
+                    ${passcodes.length > 0
+                      ? html`
+                          <div class="passcodes-list">
+                            ${passcodes.map(
+                              (code, idx) => html`
+                                <div class="passcode-row">
+                                  <input
+                                    class="passcode-input"
+                                    type=${this.revealPasscodes ? 'text' : 'password'}
+                                    inputmode="numeric"
+                                    pattern="[0-9]*"
+                                    maxlength="4"
+                                    placeholder="4-digit PIN #${idx + 1}"
+                                    .value=${code}
+                                    @input=${(ev: Event) => {
+                                      const input = ev.target as HTMLInputElement;
+                                      const sanitized = input.value.replace(/\D/g, '').slice(0, 4);
+                                      if (input.value !== sanitized) {
+                                        input.value = sanitized;
+                                      }
+                                      this.updatePasscode(idx, sanitized);
+                                    }}
+                                  />
+                                  ${this.renderDeleteIconButton('Remove passcode', () => this.removePasscode(idx))}
                                 </div>
                               `
-                            : nothing}
-                        </div>
-                      `
-                    : nothing}
-                </div>
-              `
-            : nothing}
-        </div>
+                            )}
+                          </div>
+                        `
+                      : nothing}
+                  </div>
+                `
+              : nothing}
+          `,
+        })}
 
         <!-- Collapsible Alert Rules List (Only 1 open at a time) -->
         ${this.config.alerts.map((rule, index) => {
@@ -1080,266 +1197,318 @@ export class GuardianAlertsCardEditor extends LitElement {
                 ? selectedEntities[0]
                 : `${selectedEntities[0]} +${selectedEntities.length - 1} more`;
 
-          return html`
-            <div class="rule-card ${isOpen ? 'expanded' : 'collapsed'}">
-              <div
-                class="rule-header clickable"
-                @click=${() => this.toggleAccordion(index)}
-              >
-                <div class="rule-header-left">
-                  <span class="priority-pill priority-${priority.toLowerCase()}">${priority}</span>
-                  <div class="rule-summary">
-                    <span class="rule-title">
-                      ${firstEntityName} (${tpl.name})
-                    </span>
-                    <span class="rule-subtitle">
-                      ${entitiesSummary}
-                      ${selectedStates.length > 0 ? ` · [${selectedStates.join(', ')}]` : ''}
-                      ${chime !== 'none' ? ` · 🔔 ${chime}` : ''}
-                    </span>
-                  </div>
-                </div>
-                <div class="rule-header-actions">
-                  <button
-                    type="button"
-                    class="btn-danger-sm"
-                    title="Remove Rule"
-                    @click=${(ev: Event) => this.removeRule(index, ev)}
-                  >
-                    Remove
-                  </button>
-                  <button
-                    type="button"
-                    class="btn-collapse"
-                    title=${isOpen ? 'Collapse rule' : 'Expand rule'}
-                  >
-                    <span class="chevron ${isOpen ? 'open' : ''}">▼</span>
-                  </button>
-                </div>
-              </div>
+          const subtitleParts = [entitiesSummary];
+          if (selectedStates.length > 0) subtitleParts.push(`[${selectedStates.join(', ')}]`);
+          if (chime !== 'none') subtitleParts.push(`Chime: ${chime}`);
 
-              ${isOpen
-                ? html`
-                    <div class="rule-body">
-                      <ha-form
-                        .hass=${this.hass}
-                        .data=${ruleFormData}
-                        .schema=${this.getRuleSchema(
-                          selectedEntities,
-                          tpl.defaultIcon,
-                          selectedStates,
-                          liveStateDisplay
-                        )}
-                        .computeLabel=${this.computeLabel}
-                        .computeHelper=${this.computeHelper}
-                        @value-changed=${(ev: CustomEvent) => this.onRuleFormChanged(index, ev)}
-                      ></ha-form>
-                    </div>
-                  `
-                : nothing}
-            </div>
-          `;
+          const severityColorVar =
+            tpl.name === 'CRITICAL'
+              ? 'var(--error-color, #ef4444)'
+              : tpl.name === 'WARNING'
+                ? 'var(--warning-color, #f59e0b)'
+                : tpl.name === 'SECURE'
+                  ? 'var(--success-color, #22c55e)'
+                  : 'var(--info-color, #03a9f4)';
+
+          return this.renderExpansionPanel({
+            index,
+            isOpen,
+            icon: rule.icon?.trim() || tpl.defaultIcon,
+            iconColorVar: severityColorVar,
+            badge: priority,
+            badgeClass: `priority-${priority.toLowerCase()}`,
+            title: `${firstEntityName} (${tpl.name})`,
+            subtitle: subtitleParts.join(' · '),
+            actions: this.renderDeleteIconButton('Remove rule', (ev: Event) => this.removeRule(index, ev)),
+            content: html`
+              <ha-form
+                .hass=${this.hass}
+                .data=${ruleFormData}
+                .schema=${this.getRuleSchema(
+                  selectedEntities,
+                  tpl.defaultIcon,
+                  selectedStates,
+                  liveStateDisplay
+                )}
+                .computeLabel=${this.computeLabel}
+                .computeHelper=${this.computeHelper}
+                @value-changed=${(ev: CustomEvent) => this.onRuleFormChanged(index, ev)}
+              ></ha-form>
+            `,
+          });
         })}
 
-        <button type="button" class="btn-primary" @click=${() => this.addRule()}>
-          + Add Alert Rule
-        </button>
+        <div class="editor-footer">
+          ${customElements.get('ha-button')
+            ? html`
+                <ha-button appearance="filled" @click=${() => this.addRule()}>
+                  <ha-icon slot="start" icon="mdi:plus"></ha-icon>
+                  Add Alert Rule
+                </ha-button>
+              `
+            : html`
+                <button type="button" class="ha-btn-primary" @click=${() => this.addRule()}>
+                  <ha-icon icon="mdi:plus"></ha-icon>
+                  <span>Add Alert Rule</span>
+                </button>
+              `}
+        </div>
       </div>
     `;
   }
 
   static styles = css`
+    :host {
+      display: block;
+      color: var(--primary-text-color);
+      font-family: var(--ha-font-family-body, var(--mdc-typography-font-family, inherit));
+    }
+
     .editor-container {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 8px 0;
-      color: var(--primary-text-color, #f3f4f6);
+      padding: 4px 0;
     }
 
-    .rule-card {
-      background: var(--secondary-background-color, rgba(255, 255, 255, 0.04));
-      border: 1px solid var(--divider-color, rgba(255, 255, 255, 0.12));
-      border-radius: 12px;
+    ha-expansion-panel {
+      --expansion-panel-summary-padding: 0 12px;
+      --expansion-panel-content-padding: 0;
+      border-radius: var(--ha-card-border-radius, 12px);
+      background: var(--ha-card-background, var(--card-background-color, transparent));
+    }
+
+    .ha-panel {
+      background: var(--ha-card-background, var(--card-background-color, transparent));
+      border: 1px solid var(--outline-color, var(--divider-color, rgba(0, 0, 0, 0.12)));
+      border-radius: var(--ha-card-border-radius, 12px);
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
 
-    .rule-card.expanded {
-      border-color: var(--primary-color, #38bdf8);
+    .ha-panel.expanded {
+      border-color: var(--primary-color);
     }
 
-    .secure-card {
-      border-color: color-mix(
-        in srgb,
-        var(--success-color, #22c55e) 40%,
-        var(--divider-color, rgba(255, 255, 255, 0.12))
-      );
-    }
-
-    .triggered-card {
-      border-color: color-mix(
-        in srgb,
-        var(--error-color, #ef4444) 45%,
-        var(--divider-color, rgba(255, 255, 255, 0.12))
-      );
-    }
-
-    .rule-header {
+    .ha-panel-header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      user-select: none;
-    }
-
-    .rule-header.clickable {
+      padding: 8px 12px;
       cursor: pointer;
+      user-select: none;
+      gap: 8px;
     }
 
-    .rule-header.clickable:hover {
-      background: rgba(255, 255, 255, 0.03);
+    .ha-panel-header:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 4%, transparent);
     }
 
-    .rule-header-left {
+    .ha-panel-chevron {
+      color: var(--secondary-text-color);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .ha-panel-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .panel-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
       flex: 1;
+      padding: 8px 0;
     }
 
-    .rule-summary {
+    .panel-icon {
+      color: var(--secondary-text-color);
+      flex-shrink: 0;
+      --mdc-icon-size: 22px;
+    }
+
+    .panel-header-text {
       display: flex;
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      flex: 1;
     }
 
-    .rule-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rule-subtitle {
-      font-size: 0.76rem;
-      color: var(--secondary-text-color, #9ca3af);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rule-header-actions {
+    .panel-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .panel-title {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--primary-text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--secondary-text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
       flex-shrink: 0;
     }
 
-    .priority-pill {
+    .panel-content {
+      padding: 8px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ha-panel-body {
+      border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      padding-top: 14px;
+    }
+
+    .priority-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       flex-shrink: 0;
     }
 
-    .priority-p1 {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .priority-p1,
+    .badge-triggered {
+      background: color-mix(in srgb, var(--error-color, #db4437) 14%, transparent);
+      color: var(--error-color, #db4437);
     }
 
     .priority-p2 {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: color-mix(in srgb, var(--warning-color, #ffa600) 16%, transparent);
+      color: var(--warning-color, #d97706);
     }
 
     .priority-p3 {
-      background: rgba(56, 189, 248, 0.2);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: color-mix(in srgb, var(--info-color, #03a9f4) 14%, transparent);
+      color: var(--info-color, #03a9f4);
     }
 
     .priority-p4 {
-      background: rgba(148, 163, 184, 0.2);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent);
+      color: var(--secondary-text-color);
     }
 
-    .priority-secure {
-      background: rgba(34, 197, 94, 0.2);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.45);
+    .badge-secure {
+      background: color-mix(in srgb, var(--success-color, #43a047) 14%, transparent);
+      color: var(--success-color, #43a047);
     }
 
-    .priority-triggered {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .delete-icon-btn {
+      color: var(--secondary-text-color);
+      --mdc-icon-button-size: 36px;
+      --mdc-icon-size: 20px;
     }
 
-    .btn-collapse {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--primary-text-color, #f3f4f6);
-      padding: 5px 9px;
-      border-radius: 6px;
+    .delete-icon-btn:hover {
+      color: var(--error-color, #db4437);
     }
 
-    .chevron {
-      display: inline-block;
-      font-size: 0.75rem;
-      transition: transform 0.2s ease;
-    }
-
-    .chevron.open {
-      transform: rotate(180deg);
-    }
-
-    .rule-body {
-      padding: 4px 16px 16px 16px;
-      border-top: 1px solid var(--divider-color, rgba(255, 255, 255, 0.08));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    button {
-      cursor: pointer;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
+    .ha-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
       border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: var(--secondary-text-color);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--primary-color, #0284c7);
-      color: #fff;
-      padding: 10px 16px;
-      align-self: flex-start;
+    .ha-icon-btn:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
     }
 
-    .btn-danger-sm {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
+    .editor-footer {
+      display: flex;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .ha-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--ha-button-border-radius, 20px);
+      background: var(--primary-color, #03a9f4);
+      color: var(--text-primary-color, #ffffff);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      transition: filter 0.15s ease;
+    }
+
+    .ha-btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .ha-btn-primary ha-icon {
+      --mdc-icon-size: 18px;
+    }
+
+    .ha-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary-text-color);
+      border: 1px solid var(--outline-color, var(--divider-color, rgba(0, 0, 0, 0.16)));
+      border-radius: 16px;
       padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
     }
 
-    .btn-secondary-sm {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--primary-text-color, #f3f4f6);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
+    .ha-action-btn:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 6%, transparent);
+    }
+
+    .ha-action-btn.primary {
+      color: var(--primary-color, #03a9f4);
+      border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent);
+    }
+
+    .ha-action-btn.primary:hover {
+      background: color-mix(in srgb, var(--primary-color, #03a9f4) 10%, transparent);
+    }
+
+    .ha-action-btn ha-icon {
+      --mdc-icon-size: 16px;
     }
 
     .passcodes-section {
@@ -1347,9 +1516,9 @@ export class GuardianAlertsCardEditor extends LitElement {
       flex-direction: column;
       gap: 10px;
       padding: 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--ha-card-border-radius, 8px);
+      background: var(--secondary-background-color, color-mix(in srgb, var(--primary-text-color) 4%, transparent));
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
     }
 
     .passcodes-header {
@@ -1369,20 +1538,20 @@ export class GuardianAlertsCardEditor extends LitElement {
     }
 
     .passcodes-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary-text-color, #f3f4f6);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary-text-color);
     }
 
     .passcodes-hint {
-      font-size: 0.74rem;
-      color: var(--secondary-text-color, #94a3b8);
+      font-size: 12px;
+      color: var(--secondary-text-color);
     }
 
     .passcodes-header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .passcodes-list {
@@ -1399,12 +1568,18 @@ export class GuardianAlertsCardEditor extends LitElement {
 
     .passcode-input {
       flex: 1;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(0, 0, 0, 0.25);
-      color: var(--primary-text-color, #f3f4f6);
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.2));
+      background: var(--card-background-color, var(--primary-background-color, transparent));
+      color: var(--primary-text-color);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .passcode-input:focus {
+      outline: none;
+      border-color: var(--primary-color, #03a9f4);
     }
   `;
 }

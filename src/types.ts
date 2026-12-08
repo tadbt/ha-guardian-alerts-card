@@ -33,7 +33,9 @@ export interface AlertRule {
 
 export interface KeypadConfig {
     enabled?: boolean; // Defaults to true on the secure card (Arm / Away only)
-    entity?: string; // Target entity to update on Arm / Away
+    entity?: string; // Optional target/status entity
+    arm_automation?: string; // Existing automation entity to run on Arm
+    away_automation?: string; // Optional existing automation entity to run on Away
     arm_delay?: number; // Seconds delay before arming (default: 0)
     chime?: ChimeType; // Optional chime played on Arm / Away
     passcodes?: string[]; // Legacy optional passcodes
@@ -49,7 +51,8 @@ export interface DefaultAlertConfig {
 
 export interface TriggeredAlarmConfig {
     enabled?: boolean; // Defaults to true
-    entity?: string; // Alarm control panel entity to monitor for 'triggered' and disarm
+    entity?: string; // Optional alarm control panel entity to monitor for 'triggered' and disarm
+    disarm_automation?: string; // Existing automation entity to run on Disarm
     template?: AlertSeverity; // Defaults to 'CRITICAL'
     message?: string; // Defaults to 'Alarm Triggered'
     icon?: string; // Defaults to 'mdi:shield-alert'
