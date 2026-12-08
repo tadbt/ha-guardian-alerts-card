@@ -253,14 +253,14 @@ var C = class extends HTMLElement {
 };
 C.elementStyles = [], C.shadowRootOptions = { mode: "open" }, C[y("elementProperties")] = /* @__PURE__ */ new Map(), C[y("finalized")] = /* @__PURE__ */ new Map(), v?.({ ReactiveElement: C }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var w = globalThis, T = (e) => e, E = w.trustedTypes, ee = E ? E.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, te = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, ne = "?" + D, re = `<${ne}>`, O = document, k = () => O.createComment(""), A = (e) => e === null || typeof e != "object" && typeof e != "function", ie = Array.isArray, ae = (e) => ie(e) || typeof e?.[Symbol.iterator] == "function", j = "[ 	\n\f\r]", M = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, oe = /-->/g, se = />/g, N = RegExp(`>|${j}(?:([^\\s"'>=/]+)(${j}*=${j}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, ue = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
+var w = globalThis, ee = (e) => e, T = w.trustedTypes, te = T ? T.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ne = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, re = "?" + E, ie = `<${re}>`, D = document, O = () => D.createComment(""), k = (e) => e === null || typeof e != "object" && typeof e != "function", A = Array.isArray, ae = (e) => A(e) || typeof e?.[Symbol.iterator] == "function", j = "[ 	\n\f\r]", M = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, oe = /-->/g, se = />/g, N = RegExp(`>|${j}(?:([^\\s"'>=/]+)(${j}*=${j}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, ue = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), F = Symbol.for("lit-noChange"), I = Symbol.for("lit-nothing"), de = /* @__PURE__ */ new WeakMap(), L = O.createTreeWalker(O, 129);
+}))(1), F = Symbol.for("lit-noChange"), I = Symbol.for("lit-nothing"), de = /* @__PURE__ */ new WeakMap(), L = D.createTreeWalker(D, 129);
 function fe(e, t) {
-	if (!ie(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return ee === void 0 ? t : ee.createHTML(t);
+	if (!A(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return te === void 0 ? t : te.createHTML(t);
 }
 var pe = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = M;
@@ -268,7 +268,7 @@ var pe = (e, t) => {
 		let n = e[t], s, c, l = -1, u = 0;
 		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === M ? c[1] === "!--" ? o = oe : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = N) : (ue.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = N) : o = se : o === N ? c[0] === ">" ? (o = i ?? M, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? N : c[3] === "\"" ? le : ce) : o === le || o === ce ? o = N : o === oe || o === se ? o = M : (o = N, i = void 0);
 		let d = o === N && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === M ? n + re : l >= 0 ? (r.push(s), n.slice(0, l) + te + n.slice(l) + D + d) : n + D + (l === -2 ? t : d);
+		a += o === M ? n + ie : l >= 0 ? (r.push(s), n.slice(0, l) + ne + n.slice(l) + E + d) : n + E + (l === -2 ? t : d);
 	}
 	return [fe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
 }, R = class e {
@@ -282,8 +282,8 @@ var pe = (e, t) => {
 		}
 		for (; (i = L.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(te)) {
-					let t = u[o++], n = i.getAttribute(e).split(D), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ne)) {
+					let t = u[o++], n = i.getAttribute(e).split(E), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
@@ -291,45 +291,45 @@ var pe = (e, t) => {
 						strings: n,
 						ctor: r[1] === "." ? he : r[1] === "?" ? ge : r[1] === "@" ? _e : V
 					}), i.removeAttribute(e);
-				} else e.startsWith(D) && (c.push({
+				} else e.startsWith(E) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
 				if (ue.test(i.tagName)) {
-					let e = i.textContent.split(D), t = e.length - 1;
+					let e = i.textContent.split(E), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = E ? E.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], k()), L.nextNode(), c.push({
+						i.textContent = T ? T.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], O()), L.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], k());
+						i.append(e[t], O());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === ne) c.push({
+				if (i.data === re) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(D, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(E, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += D.length - 1;
+					}), e += E.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = O.createElement("template");
+		let n = D.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
 function z(e, t, n = e, r) {
 	if (t === F) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = A(t) ? void 0 : t._$litDirective$;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = k(t) ? void 0 : t._$litDirective$;
 	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = z(e, i._$AS(e, t.values), i, r)), t;
 }
 var me = class {
@@ -343,7 +343,7 @@ var me = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? O).importNode(t, !0);
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? D).importNode(t, !0);
 		L.currentNode = r;
 		let i = L.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
@@ -353,7 +353,7 @@ var me = class {
 			}
 			a !== s?.index && (i = L.nextNode(), a++);
 		}
-		return L.currentNode = O, r;
+		return L.currentNode = D, r;
 	}
 	p(e) {
 		let t = 0;
@@ -377,7 +377,7 @@ var me = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = z(this, e, t), A(e) ? e === I || e == null || e === "" ? (this._$AH !== I && this._$AR(), this._$AH = I) : e !== this._$AH && e !== F && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ae(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = z(this, e, t), k(e) ? e === I || e == null || e === "" ? (this._$AH !== I && this._$AR(), this._$AH = I) : e !== this._$AH && e !== F && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ae(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,7 +386,7 @@ var me = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== I && A(this._$AH) ? this._$AA.nextSibling.data = e : this.T(O.createTextNode(e)), this._$AH = e;
+		this._$AH !== I && k(this._$AH) ? this._$AA.nextSibling.data = e : this.T(D.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
 		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = R.createElement(fe(n.h, n.h[0]), this.options)), n);
@@ -401,15 +401,15 @@ var me = class {
 		return t === void 0 && de.set(e.strings, t = new R(e)), t;
 	}
 	k(t) {
-		ie(this._$AH) || (this._$AH = [], this._$AR());
+		A(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(k()), this.O(k()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(O()), this.O(O()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = T(e).nextSibling;
-			T(e).remove(), e = t;
+			let t = ee(e).nextSibling;
+			ee(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
@@ -427,10 +427,10 @@ var me = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = z(this, e, t, 0), a = !A(e) || e !== this._$AH && e !== F, a && (this._$AH = e);
+		if (i === void 0) e = z(this, e, t, 0), a = !k(e) || e !== this._$AH && e !== F, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = z(this, r[n + o], t, o), s === F && (s = this._$AH[o]), a ||= !A(s) || s !== this._$AH[o], s === I ? e = I : e !== I && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = z(this, r[n + o], t, o), s === F && (s = this._$AH[o]), a ||= !k(s) || s !== this._$AH[o], s === I ? e = I : e !== I && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
@@ -479,7 +479,7 @@ var be = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new B(t.insertBefore(k(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new B(t.insertBefore(O(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
 }, H = globalThis, U = class extends C {
@@ -541,22 +541,22 @@ var Se = (e) => (t, n) => {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function Te(e) {
+function W(e) {
 	return (t, n) => typeof n == "object" ? we(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // node_modules/@lit/reactive-element/decorators/state.js
-function W(e) {
-	return Te({
+function G(e) {
+	return W({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
 // src/templates/secure.ts
-var Ee = {
+var Te = {
 	name: "SECURE",
 	defaultIcon: "mdi:shield-check",
 	styles: o`
@@ -571,7 +571,7 @@ var Ee = {
       --facet-alpha-soft: 10%;
     }
   `
-}, De = {
+}, Ee = {
 	name: "INFO",
 	defaultIcon: "mdi:information-outline",
 	styles: o`
@@ -586,7 +586,7 @@ var Ee = {
       --facet-alpha-soft: 8%;
     }
   `
-}, Oe = {
+}, De = {
 	name: "WARNING",
 	defaultIcon: "mdi:alert",
 	styles: o`
@@ -627,7 +627,7 @@ var Ee = {
       }
     }
   `
-}, ke = {
+}, Oe = {
 	name: "CRITICAL",
 	defaultIcon: "mdi:shield-alert",
 	styles: o`
@@ -668,7 +668,149 @@ var Ee = {
       }
     }
   `
-}, Ae = o`
+}, ke = {
+	name: "GLASS",
+	defaultIcon: "mdi:blur",
+	styles: o`
+    .template-glass {
+      --template-accent-color: var(
+        --primary-color,
+        var(--info-color, #38bdf8)
+      );
+      --surface-tint: 8%;
+      background: color-mix(in srgb, var(--base-surface) 72%, transparent);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid color-mix(in srgb, var(--template-accent-color) 28%, rgba(255, 255, 255, 0.22));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 8px 24px rgba(0, 0, 0, 0.14);
+      padding-bottom: 14px;
+    }
+
+    .template-glass::before {
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        transparent 42%
+      );
+    }
+
+    .template-glass .bottom-ribbon {
+      display: none;
+    }
+
+    .template-glass .icon-wrap {
+      border-radius: 50%;
+    }
+  `
+}, Ae = {
+	name: "MINIMAL",
+	defaultIcon: "mdi:bell-outline",
+	styles: o`
+    .template-minimal {
+      --template-accent-color: var(
+        --primary-color,
+        var(--secondary-text-color, #64748b)
+      );
+      background: var(--base-surface);
+      border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.2));
+      border-left: 4px solid var(--template-accent-color);
+      box-shadow: none;
+      padding: 12px 16px;
+    }
+
+    .template-minimal::before {
+      display: none;
+    }
+
+    .template-minimal .bottom-ribbon {
+      display: none;
+    }
+
+    .template-minimal .icon-wrap {
+      background: color-mix(in srgb, var(--template-accent-color) 12%, transparent);
+      box-shadow: none;
+    }
+  `
+}, je = {
+	name: "NEON",
+	defaultIcon: "mdi:lightning-bolt",
+	styles: o`
+    .template-neon {
+      --template-accent-color: var(
+        --accent-color,
+        var(--primary-color, #a855f7)
+      );
+      --surface-tint: 16%;
+      --facet-alpha-strong: 24%;
+      --facet-alpha-soft: 14%;
+      border: 1px solid color-mix(in srgb, var(--template-accent-color) 65%, transparent);
+      box-shadow:
+        0 0 14px color-mix(in srgb, var(--template-accent-color) 28%, transparent),
+        inset 0 0 18px color-mix(in srgb, var(--template-accent-color) 16%, transparent);
+    }
+
+    .template-neon .icon-wrap {
+      box-shadow: 0 0 12px color-mix(in srgb, var(--template-accent-color) 40%, transparent);
+      animation: neon-icon-glow 2.8s infinite ease-in-out;
+    }
+
+    .template-neon .bottom-ribbon {
+      background: linear-gradient(
+        90deg,
+        var(--template-accent-color),
+        color-mix(in srgb, var(--template-accent-color) 55%, #ffffff),
+        var(--template-accent-color)
+      );
+      box-shadow: 0 0 10px var(--template-accent-color);
+    }
+
+    @keyframes neon-icon-glow {
+      0%, 100% {
+        box-shadow: 0 0 8px color-mix(in srgb, var(--template-accent-color) 32%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 16px color-mix(in srgb, var(--template-accent-color) 60%, transparent);
+      }
+    }
+  `
+}, Me = {
+	name: "STRIPE",
+	defaultIcon: "mdi:alert-rhombus-outline",
+	styles: o`
+    .template-stripe {
+      --template-accent-color: var(
+        --warning-color,
+        var(--state-active-color, #f59e0b)
+      );
+      --surface-tint: 12%;
+      --facet-alpha-strong: 18%;
+      --facet-alpha-soft: 8%;
+    }
+
+    .template-stripe::before {
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 12px,
+        color-mix(in srgb, var(--template-accent-color) 8%, transparent) 12px,
+        color-mix(in srgb, var(--template-accent-color) 8%, transparent) 24px
+      );
+    }
+
+    .template-stripe .bottom-ribbon {
+      height: 7px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--template-accent-color),
+        var(--template-accent-color) 10px,
+        color-mix(in srgb, var(--template-accent-color) 40%, var(--base-surface)) 10px,
+        color-mix(in srgb, var(--template-accent-color) 40%, var(--base-surface)) 20px
+      );
+    }
+  `
+}, Ne = o`
   :host {
     display: block;
     --base-surface: var(--ha-card-background, var(--card-background-color, #1e293b));
@@ -931,53 +1073,57 @@ var Ee = {
     color: var(--primary-text-color, #f3f4f6);
     border-color: rgba(255, 255, 255, 0.14);
   }
-`, je = {
-	SECURE: Ee,
-	INFO: De,
-	WARNING: Oe,
-	CRITICAL: ke
+`, K = {
+	SECURE: Te,
+	INFO: Ee,
+	WARNING: De,
+	CRITICAL: Oe,
+	GLASS: ke,
+	MINIMAL: Ae,
+	NEON: je,
+	STRIPE: Me
 };
-function G(e) {
-	return je[(e || "INFO").toUpperCase()] || je.INFO;
+function Pe(e) {
+	return K[(e || "INFO").toUpperCase()] || K.INFO;
 }
 // src/chime.ts
-var K = null;
-function Me() {
+var q = null;
+function Fe() {
 	if (typeof window > "u") return null;
 	let e = window.AudioContext || window.webkitAudioContext;
-	return e ? (K ||= new e(), K.state === "suspended" && K.resume().catch(() => {}), K) : null;
+	return e ? (q ||= new e(), q.state === "suspended" && q.resume().catch(() => {}), q) : null;
 }
-function q(e, t, n, r, i = "sine", a = .22) {
+function J(e, t, n, r, i = "sine", a = .22) {
 	let o = e.createOscillator(), s = e.createGain();
 	o.type = i, o.frequency.setValueAtTime(t, e.currentTime + n);
 	let c = e.currentTime + n, l = c + r;
 	s.gain.setValueAtTime(1e-4, c), s.gain.linearRampToValueAtTime(a, c + .018), s.gain.exponentialRampToValueAtTime(1e-4, l), o.connect(s), s.connect(e.destination), o.start(c), o.stop(l + .02);
 }
-function J(e) {
+function Y(e) {
 	return !e || e === "none" ? "none" : e === !0 || e === "soft_chime" ? "soft_chime" : e === "double_beep" ? "double_beep" : e === "urgent_alarm" ? "urgent_alarm" : "none";
 }
-function Y(e) {
-	let t = J(e);
+function X(e) {
+	let t = Y(e);
 	if (t !== "none") try {
-		let e = Me();
+		let e = Fe();
 		if (!e) return;
-		t === "soft_chime" ? (q(e, 523.25, 0, .28, "sine", .2), q(e, 783.99, .14, .45, "triangle", .22)) : t === "double_beep" ? (q(e, 880, 0, .11, "sine", .22), q(e, 880, .16, .14, "sine", .22)) : t === "urgent_alarm" && (q(e, 987.77, 0, .14, "sawtooth", .16), q(e, 1318.51, .15, .14, "sawtooth", .18), q(e, 987.77, .3, .14, "sawtooth", .16), q(e, 1318.51, .45, .22, "sawtooth", .2));
+		t === "soft_chime" ? (J(e, 523.25, 0, .28, "sine", .2), J(e, 783.99, .14, .45, "triangle", .22)) : t === "double_beep" ? (J(e, 880, 0, .11, "sine", .22), J(e, 880, .16, .14, "sine", .22)) : t === "urgent_alarm" && (J(e, 987.77, 0, .14, "sawtooth", .16), J(e, 1318.51, .15, .14, "sawtooth", .18), J(e, 987.77, .3, .14, "sawtooth", .16), J(e, 1318.51, .45, .22, "sawtooth", .2));
 	} catch {}
 }
 // \0@oxc-project+runtime@0.156.0/helpers/esm/decorate.js
-function X(e, t, n, r) {
+function Z(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/editor.ts
-var Ne = {
+var Ie = {
 	P1: 1,
 	P2: 2,
 	P3: 3,
 	P4: 4
-}, Pe = [
+}, Le = [
 	{
 		value: "P1",
 		label: "P1 — Highest Priority (Top of Alert List)"
@@ -994,14 +1140,14 @@ var Ne = {
 		value: "P4",
 		label: "P4 — Low Priority"
 	}
-], Fe = [
+], Re = [
 	{
 		value: "SECURE",
 		label: "SECURE (Green — Static Shield)"
 	},
 	{
 		value: "INFO",
-		label: "INFO (Blue — Static)"
+		label: "INFO (Blue — Static Origami)"
 	},
 	{
 		value: "WARNING",
@@ -1010,8 +1156,24 @@ var Ne = {
 	{
 		value: "CRITICAL",
 		label: "CRITICAL (Red — Slow Flash)"
+	},
+	{
+		value: "GLASS",
+		label: "GLASS (Frosted Translucent)"
+	},
+	{
+		value: "MINIMAL",
+		label: "MINIMAL (Clean Left Accent Bar)"
+	},
+	{
+		value: "NEON",
+		label: "NEON (Glowing Cyber Accent)"
+	},
+	{
+		value: "STRIPE",
+		label: "STRIPE (Diagonal Caution Stripes)"
 	}
-], Ie = [
+], ze = [
 	{
 		value: "equals",
 		label: "Equal (=) — Matches any selected state"
@@ -1040,7 +1202,7 @@ var Ne = {
 		value: "lte",
 		label: "Less or Equal (≤) — Numeric value at or below"
 	}
-], Z = [
+], Be = [
 	{
 		value: "none",
 		label: "None (Silent)"
@@ -1057,7 +1219,7 @@ var Ne = {
 		value: "urgent_alarm",
 		label: "Urgent Alarm (High-Priority Pulse)"
 	}
-], Le = {
+], Ve = {
 	binary_sensor: [
 		"on",
 		"off",
@@ -1215,7 +1377,7 @@ var Ne = {
 			idx: t
 		}));
 		n.sort((e, t) => {
-			let n = Ne[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = Ne[(t.rule.priority || "P2").toUpperCase()] ?? 2;
+			let n = Ie[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = Ie[(t.rule.priority || "P2").toUpperCase()] ?? 2;
 			return n === r ? e.idx - t.idx : n - r;
 		});
 		let r = t === void 0 ? this.expandedRuleIndex : n.findIndex((e) => e.idx === t);
@@ -1309,9 +1471,9 @@ var Ne = {
 				for (let e of t) if (Array.isArray(e)) for (let t of e) i(String(t));
 			}
 			let r = e.includes(".") ? e.split(".")[0] : "";
-			if (r && Le[r]) {
+			if (r && Ve[r]) {
 				a = !0;
-				for (let e of Le[r]) i(e);
+				for (let e of Ve[r]) i(e);
 			}
 			if ((r === "person" || r === "device_tracker") && this.hass?.states) for (let [e, t] of Object.entries(this.hass.states)) e.startsWith("zone.") && e !== "zone.home" && t?.attributes?.friendly_name && i(String(t.attributes.friendly_name));
 		}
@@ -1345,7 +1507,7 @@ var Ne = {
 			label: "Default Banner Color / Template",
 			selector: { select: {
 				mode: "dropdown",
-				options: Fe
+				options: Re
 			} }
 		}, {
 			name: "icon",
@@ -1356,15 +1518,15 @@ var Ne = {
 			label: "Show Keypad Button on Secure Card",
 			selector: { boolean: {} }
 		}), t && i.push({
-			name: "keypad_arm_automation",
-			label: "Set Alarm (Arm) Automation",
-			helper: "Existing Home Assistant automation to run when setting/arming the alarm",
-			selector: { entity: { domain: "automation" } }
+			name: "keypad_arm_script",
+			label: "Set Alarm (Arm) Script",
+			helper: "Existing Home Assistant script to run when setting/arming the alarm",
+			selector: { entity: { domain: "script" } }
 		}, {
-			name: "keypad_away_automation",
-			label: "Arm Away Automation (Optional)",
-			helper: "Optional automation to run when Away is pressed (uses Arm automation if blank)",
-			selector: { entity: { domain: "automation" } }
+			name: "keypad_away_script",
+			label: "Arm Away Script (Optional)",
+			helper: "Optional script to run when Away is pressed (uses Arm script if blank)",
+			selector: { entity: { domain: "script" } }
 		}, {
 			name: "keypad_entity",
 			label: "Alarm Status Entity (Optional)",
@@ -1375,7 +1537,7 @@ var Ne = {
 			label: "Chime on Arm / Away",
 			selector: { select: {
 				mode: "dropdown",
-				options: Z
+				options: Be
 			} }
 		}, {
 			name: "keypad_arm_delay",
@@ -1399,10 +1561,10 @@ var Ne = {
 			selector: { boolean: {} }
 		}];
 		return e && n.push({
-			name: "triggered_disarm_automation",
-			label: "Disable Alarm (Disarm) Automation",
-			helper: "Existing Home Assistant automation to run when disabling/disarming the alarm",
-			selector: { entity: { domain: "automation" } }
+			name: "triggered_disarm_script",
+			label: "Disable Alarm (Disarm) Script",
+			helper: "Existing Home Assistant script to run when disabling/disarming the alarm",
+			selector: { entity: { domain: "script" } }
 		}, {
 			name: "triggered_entity",
 			label: "Alarm Status Entity (Optional)",
@@ -1417,7 +1579,7 @@ var Ne = {
 			label: "Banner Color / Template",
 			selector: { select: {
 				mode: "dropdown",
-				options: Fe
+				options: Re
 			} }
 		}, {
 			name: "triggered_icon",
@@ -1428,7 +1590,7 @@ var Ne = {
 			label: "Chime on Disarm",
 			selector: { select: {
 				mode: "dropdown",
-				options: Z
+				options: Be
 			} }
 		}), this.triggeredSchemaCache.set(e, n), n;
 	}
@@ -1441,7 +1603,7 @@ var Ne = {
 				label: "Priority Level (Reorders alerts: P1 first -> P4 last)",
 				selector: { select: {
 					mode: "dropdown",
-					options: Pe
+					options: Le
 				} }
 			},
 			{
@@ -1449,7 +1611,7 @@ var Ne = {
 				label: "Alert Template / Severity Color",
 				selector: { select: {
 					mode: "dropdown",
-					options: Fe
+					options: Re
 				} }
 			},
 			{
@@ -1464,7 +1626,7 @@ var Ne = {
 				label: "State Match Condition",
 				selector: { select: {
 					mode: "dropdown",
-					options: Ie
+					options: ze
 				} }
 			},
 			{
@@ -1491,7 +1653,7 @@ var Ne = {
 				helper: "Selecting a chime plays a preview sound",
 				selector: { select: {
 					mode: "dropdown",
-					options: Z
+					options: Be
 				} }
 			},
 			{
@@ -1516,9 +1678,9 @@ var Ne = {
 			...r,
 			enabled: t.keypad_enabled !== !1,
 			arm_delay: Math.max(0, Math.floor(Number(t.keypad_arm_delay ?? r.arm_delay ?? 0))),
-			chime: J(t.keypad_chime ?? r.chime)
+			chime: Y(t.keypad_chime ?? r.chime)
 		};
-		delete i.arm_value, delete i.away_value, delete i.disarm_value, t.keypad_entity && String(t.keypad_entity).trim() !== "" ? i.entity = String(t.keypad_entity).trim() : delete i.entity, t.keypad_arm_automation && String(t.keypad_arm_automation).trim() !== "" ? i.arm_automation = String(t.keypad_arm_automation).trim() : delete i.arm_automation, t.keypad_away_automation && String(t.keypad_away_automation).trim() !== "" ? i.away_automation = String(t.keypad_away_automation).trim() : delete i.away_automation;
+		delete i.arm_value, delete i.away_value, delete i.disarm_value, t.keypad_entity && String(t.keypad_entity).trim() !== "" ? i.entity = String(t.keypad_entity).trim() : delete i.entity, t.keypad_arm_script && String(t.keypad_arm_script).trim() !== "" ? i.arm_script = String(t.keypad_arm_script).trim() : delete i.arm_script, t.keypad_away_script && String(t.keypad_away_script).trim() !== "" ? i.away_script = String(t.keypad_away_script).trim() : delete i.away_script, delete i.arm_automation, delete i.away_automation;
 		let a = {
 			...this.config.default_alert || {},
 			template: t.template || "SECURE",
@@ -1537,8 +1699,8 @@ var Ne = {
 		if (e.stopPropagation(), !this.config) return;
 		let t = e.detail?.value;
 		if (!t) return;
-		let n = this.config.triggered_alarm || {}, r = J(n.chime), i = J(t.triggered_chime ?? r);
-		i !== r && i !== "none" && Y(i);
+		let n = this.config.triggered_alarm || {}, r = Y(n.chime), i = Y(t.triggered_chime ?? r);
+		i !== r && i !== "none" && X(i);
 		let a = {
 			...n,
 			enabled: t.triggered_enabled !== !1,
@@ -1547,7 +1709,7 @@ var Ne = {
 			icon: t.triggered_icon || "mdi:shield-alert",
 			chime: i
 		};
-		t.triggered_entity && String(t.triggered_entity).trim() !== "" ? a.entity = String(t.triggered_entity).trim() : delete a.entity, t.triggered_disarm_automation && String(t.triggered_disarm_automation).trim() !== "" ? a.disarm_automation = String(t.triggered_disarm_automation).trim() : delete a.disarm_automation, this.emitConfigChanged({
+		t.triggered_entity && String(t.triggered_entity).trim() !== "" ? a.entity = String(t.triggered_entity).trim() : delete a.entity, t.triggered_disarm_script && String(t.triggered_disarm_script).trim() !== "" ? a.disarm_script = String(t.triggered_disarm_script).trim() : delete a.disarm_script, delete a.disarm_automation, this.emitConfigChanged({
 			...this.config,
 			type: this.config.type || "custom:guardian-alerts-card",
 			triggered_alarm: a
@@ -1581,8 +1743,8 @@ var Ne = {
 		if (t.stopPropagation(), !this.config) return;
 		let n = t.detail?.value;
 		if (!n) return;
-		let r = this.config.alerts[e], i = (r?.priority || "P2").toUpperCase(), a = (n.priority || i).toUpperCase(), o = J(r?.chime), s = J(n.chime);
-		s !== o && s !== "none" && Y(s);
+		let r = this.config.alerts[e], i = (r?.priority || "P2").toUpperCase(), a = (n.priority || i).toUpperCase(), o = Y(r?.chime), s = Y(n.chime);
+		s !== o && s !== "none" && X(s);
 		let c = this.config.alerts.map((t, r) => {
 			if (r !== e) return t;
 			let i = Array.isArray(n.entities) ? n.entities.map((e) => String(e).trim()).filter(Boolean) : typeof n.entities == "string" && n.entities.trim() !== "" ? [n.entities.trim()] : [], o = Array.isArray(n.states) ? n.states.map((e) => String(e).trim()).filter(Boolean) : n.states !== void 0 && String(n.states).trim() !== "" ? [String(n.states).trim()] : [], c = {
@@ -1708,23 +1870,23 @@ var Ne = {
 			template: (this.config.default_alert?.template || "SECURE").toUpperCase(),
 			icon: this.config.default_alert?.icon || "mdi:shield-check",
 			keypad_enabled: n,
-			keypad_arm_automation: t?.arm_automation || "",
-			keypad_away_automation: t?.away_automation || "",
+			keypad_arm_script: t?.arm_script || "",
+			keypad_away_script: t?.away_script || "",
 			keypad_entity: t?.entity || "",
 			keypad_arm_delay: Math.max(0, Math.floor(Number(t?.arm_delay ?? 0))),
-			keypad_chime: J(t?.chime)
+			keypad_chime: Y(t?.chime)
 		}, a = this.config.triggered_alarm, o = a?.enabled !== !1, s = a?.passcodes || [], c = this.expandedRuleIndex === -2, l = {
 			triggered_enabled: o,
-			triggered_disarm_automation: a?.disarm_automation || "",
+			triggered_disarm_script: a?.disarm_script || "",
 			triggered_entity: a?.entity || "",
 			triggered_message: a?.message ?? "Alarm Triggered",
 			triggered_template: (a?.template || "CRITICAL").toUpperCase(),
 			triggered_icon: a?.icon || "mdi:shield-alert",
-			triggered_chime: J(a?.chime)
+			triggered_chime: Y(a?.chime)
 		}, u = [e ? "Enabled" : "Disabled"];
-		e && n && u.push(t?.arm_automation ? `Arm: ${t.arm_automation}` : "Keypad enabled");
+		e && n && u.push(t?.arm_script ? `Arm: ${t.arm_script}` : "Keypad enabled");
 		let d = [o ? "Enabled" : "Disabled"];
-		return o && a?.disarm_automation && d.push(`Disarm: ${a.disarm_automation}`), P`
+		return o && a?.disarm_script && d.push(`Disarm: ${a.disarm_script}`), P`
       <div class="editor-container">
         <!-- Default "All Secured" Rule Card (Collapsible) -->
         ${this.renderExpansionPanel({
@@ -1826,7 +1988,7 @@ var Ne = {
 
         <!-- Collapsible Alert Rules List (Only 1 open at a time) -->
         ${this.config.alerts.map((e, t) => {
-			let n = this.expandedRuleIndex === t, r = (e.priority || "P2").toUpperCase(), i = G(e.template || e.severity), a = this.normalizeRuleEntities(e), o = this.normalizeRuleStates(e), s = J(e.chime), c = a[0], l = c ? this.hass?.states?.[c] : void 0, u = l?.attributes?.friendly_name || c || `Alert Rule #${t + 1}`, d = l?.attributes?.unit_of_measurement, f = l?.state === void 0 ? void 0 : `${l.state}${d ? ` ${d}` : ""}`, p = {
+			let n = this.expandedRuleIndex === t, r = (e.priority || "P2").toUpperCase(), i = Pe(e.template || e.severity), a = this.normalizeRuleEntities(e), o = this.normalizeRuleStates(e), s = Y(e.chime), c = a[0], l = c ? this.hass?.states?.[c] : void 0, u = l?.attributes?.friendly_name || c || `Alert Rule #${t + 1}`, d = l?.attributes?.unit_of_measurement, f = l?.state === void 0 ? void 0 : `${l.state}${d ? ` ${d}` : ""}`, p = {
 				priority: r,
 				entities: a,
 				operator: e.operator || "equals",
@@ -1838,7 +2000,7 @@ var Ne = {
 				message: e.message || ""
 			}, m = [a.length === 0 ? "No entity selected" : a.length === 1 ? a[0] : `${a[0]} +${a.length - 1} more`];
 			o.length > 0 && m.push(`[${o.join(", ")}]`), s !== "none" && m.push(`Chime: ${s}`);
-			let h = i.name === "CRITICAL" ? "var(--error-color, #ef4444)" : i.name === "WARNING" ? "var(--warning-color, #f59e0b)" : i.name === "SECURE" ? "var(--success-color, #22c55e)" : "var(--info-color, #03a9f4)";
+			let h = i.name === "CRITICAL" ? "var(--error-color, #ef4444)" : i.name === "WARNING" || i.name === "STRIPE" ? "var(--warning-color, #f59e0b)" : i.name === "SECURE" ? "var(--success-color, #22c55e)" : i.name === "NEON" ? "var(--accent-color, var(--primary-color, #a855f7))" : i.name === "GLASS" || i.name === "MINIMAL" ? "var(--primary-color, #03a9f4)" : "var(--info-color, #03a9f4)";
 			return this.renderExpansionPanel({
 				index: t,
 				isOpen: n,
@@ -2206,9 +2368,9 @@ var Ne = {
   `;
 	}
 };
-X([Te({ attribute: !1 })], Q.prototype, "hass", void 0), X([W()], Q.prototype, "config", void 0), X([W()], Q.prototype, "expandedRuleIndex", void 0), X([W()], Q.prototype, "revealPasscodes", void 0), Q = X([Se("guardian-alerts-card-editor")], Q);
+Z([W({ attribute: !1 })], Q.prototype, "hass", void 0), Z([G()], Q.prototype, "config", void 0), Z([G()], Q.prototype, "expandedRuleIndex", void 0), Z([G()], Q.prototype, "revealPasscodes", void 0), Q = Z([Se("guardian-alerts-card-editor")], Q);
 // src/guardian-alerts-card.ts
-var Re = {
+var He = {
 	P1: 1,
 	P2: 2,
 	P3: 3,
@@ -2392,7 +2554,7 @@ var $ = class extends U {
 			let r = this.getMonitoredEntities(t);
 			for (let i of r) {
 				let r = this.getEntryKey(t, n, i);
-				this.isEntityEntryActive(t, n, i) ? (e.add(r), this.hasInitializedStates && !this.activeEntryKeys.has(r) && !this.isEntrySuppressed(r) && t.chime && t.chime !== "none" && Y(t.chime)) : (this.dismissedEntryKeys.delete(r), this.clearSnoozeForEntry(r), this.holdMenuKey === r && (this.holdMenuKey = null));
+				this.isEntityEntryActive(t, n, i) ? (e.add(r), this.hasInitializedStates && !this.activeEntryKeys.has(r) && !this.isEntrySuppressed(r) && t.chime && t.chime !== "none" && X(t.chime)) : (this.dismissedEntryKeys.delete(r), this.clearSnoozeForEntry(r), this.holdMenuKey === r && (this.holdMenuKey = null));
 			}
 		}), this.activeEntryKeys = e, this.hasInitializedStates = !0;
 	}
@@ -2526,9 +2688,9 @@ var $ = class extends U {
 		};
 	}
 	async handleKeypadAction(e) {
-		let t = this.config?.default_alert?.keypad, n = t?.entity?.trim(), r = t?.arm_automation?.trim(), i = t?.away_automation?.trim(), a = e === "away" && i || r, o = this.getKeypadStateInfo(n);
+		let t = this.config?.default_alert?.keypad, n = t?.entity?.trim(), r = t?.arm_script?.trim(), i = t?.away_script?.trim(), a = e === "away" && i || r, o = this.getKeypadStateInfo(n);
 		if (!a && !n) {
-			this.keypadCode = "", this.setKeypadFeedback("error", "Select an arm automation in card settings");
+			this.keypadCode = "", this.setKeypadFeedback("error", "Select an arm script in card settings");
 			return;
 		}
 		if (this.armDelayRemaining > 0) {
@@ -2551,17 +2713,17 @@ var $ = class extends U {
 		} else await this.executeKeypadAction(e, a, n, this.keypadCode, t?.chime);
 	}
 	async handleDisarmAction(e) {
-		let t = this.config?.triggered_alarm, n = t?.disarm_automation?.trim(), r = e?.trim() || t?.entity?.trim() || this.config?.default_alert?.keypad?.entity?.trim(), i = this.getKeypadStateInfo(r), a = (t?.passcodes || []).map((e) => String(e).replace(/\D/g, "").slice(0, 4)).filter((e) => e.length > 0);
-		a.length > 0 && !a.includes(this.keypadCode) ? (this.keypadCode = "", this.setKeypadFeedback("error", "Invalid passcode")) : a.length === 0 && !n && i.isAlarmPanel && i.codeFormat && !this.keypadCode ? this.setKeypadFeedback("error", "Enter passcode") : !n && !r ? (this.keypadCode = "", this.setKeypadFeedback("error", "Select a disarm automation in Triggered Alarm settings")) : (this.armDelayRemaining > 0 && this.cancelArmDelay(), await this.executeKeypadAction("disarm", n, r, this.keypadCode, t?.chime));
+		let t = this.config?.triggered_alarm, n = t?.disarm_script?.trim(), r = e?.trim() || t?.entity?.trim() || this.config?.default_alert?.keypad?.entity?.trim(), i = this.getKeypadStateInfo(r), a = (t?.passcodes || []).map((e) => String(e).replace(/\D/g, "").slice(0, 4)).filter((e) => e.length > 0);
+		a.length > 0 && !a.includes(this.keypadCode) ? (this.keypadCode = "", this.setKeypadFeedback("error", "Invalid passcode")) : a.length === 0 && !n && i.isAlarmPanel && i.codeFormat && !this.keypadCode ? this.setKeypadFeedback("error", "Enter passcode") : !n && !r ? (this.keypadCode = "", this.setKeypadFeedback("error", "Select a disarm script in Triggered Alarm settings")) : (this.armDelayRemaining > 0 && this.cancelArmDelay(), await this.executeKeypadAction("disarm", n, r, this.keypadCode, t?.chime));
 	}
 	async executeKeypadAction(e, t, n, r, i) {
 		if (t) {
 			let e = i ?? this.config?.default_alert?.keypad?.chime;
 			try {
-				await this.hass.callService("automation", "trigger", { entity_id: t }), e && e !== "none" && Y(e), this.closeKeypad();
+				await this.hass.callService("script", "turn_on", { entity_id: t }), e && e !== "none" && X(e), this.closeKeypad();
 			} catch (e) {
 				this.keypadCode = "";
-				let t = e && typeof e == "object" && "message" in e && typeof e.message == "string" ? e.message : "Failed to run automation";
+				let t = e && typeof e == "object" && "message" in e && typeof e.message == "string" ? e.message : "Failed to run script";
 				this.setKeypadFeedback("error", t);
 			}
 		} else n && await this.executeKeypadService(e, n, r, i);
@@ -2589,7 +2751,7 @@ var $ = class extends U {
 				entity_id: t,
 				value: a
 			});
-			i && i !== "none" && Y(i), this.closeKeypad();
+			i && i !== "none" && X(i), this.closeKeypad();
 		} catch (e) {
 			this.keypadCode = "";
 			let t = e && typeof e == "object" && "message" in e && typeof e.message == "string" ? e.message : "Failed to update alarm";
@@ -2645,7 +2807,7 @@ var $ = class extends U {
     `;
 	}
 	renderKeypadDropdown() {
-		let e = this.config?.default_alert?.keypad, t = e?.entity?.trim(), n = e?.arm_automation?.trim(), r = e?.away_automation?.trim(), i = this.getKeypadStateInfo(t), a = "•".repeat(this.keypadCode.length), o = !!n || !r && i.supportsArmHome, s = !!r || !n && i.supportsArmAway, c = !n && !r && i.isAlarmPanel && !!i.codeFormat && i.codeArmRequired, l = this.armDelayRemaining === 0 && c;
+		let e = this.config?.default_alert?.keypad, t = e?.entity?.trim(), n = e?.arm_script?.trim(), r = e?.away_script?.trim(), i = this.getKeypadStateInfo(t), a = "•".repeat(this.keypadCode.length), o = !!n || !r && i.supportsArmHome, s = !!r || !n && i.supportsArmAway, c = !n && !r && i.isAlarmPanel && !!i.codeFormat && i.codeArmRequired, l = this.armDelayRemaining === 0 && c;
 		return P`
       <div
         class="keypad-dropdown"
@@ -2711,7 +2873,7 @@ var $ = class extends U {
     `;
 	}
 	renderDisarmKeypadDropdown(e) {
-		let t = this.config?.triggered_alarm, n = t?.disarm_automation?.trim(), r = this.getKeypadStateInfo(e), i = (t?.passcodes || []).some((e) => String(e).trim().length > 0), a = "•".repeat(this.keypadCode.length), o = i || !n && r.isAlarmPanel && !!r.codeFormat;
+		let t = this.config?.triggered_alarm, n = t?.disarm_script?.trim(), r = this.getKeypadStateInfo(e), i = (t?.passcodes || []).some((e) => String(e).trim().length > 0), a = "•".repeat(this.keypadCode.length), o = i || !n && r.isAlarmPanel && !!r.codeFormat;
 		return P`
       <div
         class="keypad-dropdown"
@@ -2763,7 +2925,7 @@ var $ = class extends U {
 				});
 			}
 		}), e.sort((e, t) => {
-			let n = Re[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = Re[(t.rule.priority || "P2").toUpperCase()] ?? 2;
+			let n = He[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = He[(t.rule.priority || "P2").toUpperCase()] ?? 2;
 			return n === r ? (e.index ?? 0) - (t.index ?? 0) : n - r;
 		});
 		let t = e, n = this.config.default_alert?.keypad, r = n?.enabled !== !1, i = n?.entity?.trim(), a = i ? this.getKeypadStateInfo(i) : void 0, o = this.config.show_default_alert !== !1, s = this.config.triggered_alarm, c = s?.enabled !== !1, l = s?.entity?.trim() || i, u = l ? this.getKeypadStateInfo(l) : void 0, d = u?.isTriggered ?? !1, f = i || l, p = f ? this.getKeypadStateInfo(f) : void 0, m = (p?.canDisarm ?? !1) && !(p?.isTriggered ?? !1), h = () => {
@@ -2820,7 +2982,7 @@ var $ = class extends U {
 		return P`
       <div class="card-container">
         ${t.map(({ kind: e, rule: t, index: n, entityId: i, key: o }) => {
-			let s = G(t.template || t.severity), c = t.icon?.trim() || s.defaultIcon, d = n === null ? null : (t.priority || "P2").toUpperCase(), m = d ? `${d} · ${s.name}` : s.name, h = n === null ? null : this.formatLastChanged(i), g = o !== null && this.holdMenuKey === o, _ = e === "secure", v = e === "armed", y = e === "triggered", b = _ && r, x = v && r, S = _ ? a : v ? p : y ? u : void 0, C = S?.formattedState, w = S?.isArmed ?? !1, T = (S?.isArming ?? !1) || (S?.isPendingOrTriggered ?? !1);
+			let s = Pe(t.template || t.severity), c = t.icon?.trim() || s.defaultIcon, d = n === null ? null : (t.priority || "P2").toUpperCase(), m = d ? `${d} · ${s.name}` : s.name, h = n === null ? null : this.formatLastChanged(i), g = o !== null && this.holdMenuKey === o, _ = e === "secure", v = e === "armed", y = e === "triggered", b = _ && r, x = v && r, S = _ ? a : v ? p : y ? u : void 0, C = S?.formattedState, w = S?.isArmed ?? !1, ee = (S?.isArming ?? !1) || (S?.isPendingOrTriggered ?? !1);
 			return P`
             <div class="banner-wrapper ${(b || x) && this.keypadOpen || y && this.disarmKeypadOpen ? "keypad-open" : ""}">
               <div
@@ -2859,7 +3021,7 @@ var $ = class extends U {
                               </span>
                             ` : C === void 0 ? I : P`
                                 <span
-                                  class="alarm-status-badge ${T ? "arming" : w ? "armed" : "disarmed"}"
+                                  class="alarm-status-badge ${ee ? "arming" : w ? "armed" : "disarmed"}"
                                 >
                                   ${S?.isArming ? "⏳" : S?.isPendingOrTriggered ? "⚠️" : w ? "🔒" : "🔓"} ${C}
                                 </span>
@@ -2940,11 +3102,8 @@ var $ = class extends U {
 	}
 	static {
 		this.styles = [
-			Ae,
-			G("SECURE").styles,
-			G("INFO").styles,
-			G("WARNING").styles,
-			G("CRITICAL").styles,
+			Ne,
+			...Object.values(K).map((e) => e.styles),
 			o`
       .card-container {
         display: flex;
@@ -3218,5 +3377,5 @@ var $ = class extends U {
 		];
 	}
 };
-X([Te({ attribute: !1 })], $.prototype, "hass", void 0), X([W()], $.prototype, "config", void 0), X([W()], $.prototype, "holdMenuKey", void 0), X([W()], $.prototype, "keypadOpen", void 0), X([W()], $.prototype, "disarmKeypadOpen", void 0), X([W()], $.prototype, "keypadCode", void 0), X([W()], $.prototype, "keypadFeedback", void 0), X([W()], $.prototype, "armDelayRemaining", void 0), X([W()], $.prototype, "armDelayMode", void 0), $ = X([Se("guardian-alerts-card")], $);
+Z([W({ attribute: !1 })], $.prototype, "hass", void 0), Z([G()], $.prototype, "config", void 0), Z([G()], $.prototype, "holdMenuKey", void 0), Z([G()], $.prototype, "keypadOpen", void 0), Z([G()], $.prototype, "disarmKeypadOpen", void 0), Z([G()], $.prototype, "keypadCode", void 0), Z([G()], $.prototype, "keypadFeedback", void 0), Z([G()], $.prototype, "armDelayRemaining", void 0), Z([G()], $.prototype, "armDelayMode", void 0), $ = Z([Se("guardian-alerts-card")], $);
 export { $ as GuardianAlertsCard };

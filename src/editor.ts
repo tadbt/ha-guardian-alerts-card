@@ -40,9 +40,13 @@ const PRIORITY_OPTIONS = [
 
 const TEMPLATE_OPTIONS = [
   { value: 'SECURE', label: 'SECURE (Green — Static Shield)' },
-  { value: 'INFO', label: 'INFO (Blue — Static)' },
+  { value: 'INFO', label: 'INFO (Blue — Static Origami)' },
   { value: 'WARNING', label: 'WARNING (Amber — Slow Flash)' },
   { value: 'CRITICAL', label: 'CRITICAL (Red — Slow Flash)' },
+  { value: 'GLASS', label: 'GLASS (Frosted Translucent)' },
+  { value: 'MINIMAL', label: 'MINIMAL (Clean Left Accent Bar)' },
+  { value: 'NEON', label: 'NEON (Glowing Cyber Accent)' },
+  { value: 'STRIPE', label: 'STRIPE (Diagonal Caution Stripes)' },
 ];
 
 const OPERATOR_OPTIONS = [
@@ -413,16 +417,16 @@ export class GuardianAlertsCardEditor extends LitElement {
       if (keypadEnabled) {
         schema.push(
           {
-            name: 'keypad_arm_automation',
-            label: 'Set Alarm (Arm) Automation',
-            helper: 'Existing Home Assistant automation to run when setting/arming the alarm',
-            selector: { entity: { domain: 'automation' } },
+            name: 'keypad_arm_script',
+            label: 'Set Alarm (Arm) Script',
+            helper: 'Existing Home Assistant script to run when setting/arming the alarm',
+            selector: { entity: { domain: 'script' } },
           },
           {
-            name: 'keypad_away_automation',
-            label: 'Arm Away Automation (Optional)',
-            helper: 'Optional automation to run when Away is pressed (uses Arm automation if blank)',
-            selector: { entity: { domain: 'automation' } },
+            name: 'keypad_away_script',
+            label: 'Arm Away Script (Optional)',
+            helper: 'Optional script to run when Away is pressed (uses Arm script if blank)',
+            selector: { entity: { domain: 'script' } },
           },
           {
             name: 'keypad_entity',
@@ -477,10 +481,10 @@ export class GuardianAlertsCardEditor extends LitElement {
     if (enabled) {
       schema.push(
         {
-          name: 'triggered_disarm_automation',
-          label: 'Disable Alarm (Disarm) Automation',
-          helper: 'Existing Home Assistant automation to run when disabling/disarming the alarm',
-          selector: { entity: { domain: 'automation' } },
+          name: 'triggered_disarm_script',
+          label: 'Disable Alarm (Disarm) Script',
+          helper: 'Existing Home Assistant script to run when disabling/disarming the alarm',
+          selector: { entity: { domain: 'script' } },
         },
         {
           name: 'triggered_entity',
@@ -667,17 +671,19 @@ export class GuardianAlertsCardEditor extends LitElement {
       delete nextKeypad.entity;
     }
 
-    if (value.keypad_arm_automation && String(value.keypad_arm_automation).trim() !== '') {
-      nextKeypad.arm_automation = String(value.keypad_arm_automation).trim();
+    if (value.keypad_arm_script && String(value.keypad_arm_script).trim() !== '') {
+      nextKeypad.arm_script = String(value.keypad_arm_script).trim();
     } else {
-      delete nextKeypad.arm_automation;
+      delete nextKeypad.arm_script;
     }
 
-    if (value.keypad_away_automation && String(value.keypad_away_automation).trim() !== '') {
-      nextKeypad.away_automation = String(value.keypad_away_automation).trim();
+    if (value.keypad_away_script && String(value.keypad_away_script).trim() !== '') {
+      nextKeypad.away_script = String(value.keypad_away_script).trim();
     } else {
-      delete nextKeypad.away_automation;
+      delete nextKeypad.away_script;
     }
+    delete (nextKeypad as any).arm_automation;
+    delete (nextKeypad as any).away_automation;
 
     const nextDefaultAlert: DefaultAlertConfig = {
       ...(this.config.default_alert || {}),
@@ -724,11 +730,12 @@ export class GuardianAlertsCardEditor extends LitElement {
       delete nextTriggered.entity;
     }
 
-    if (value.triggered_disarm_automation && String(value.triggered_disarm_automation).trim() !== '') {
-      nextTriggered.disarm_automation = String(value.triggered_disarm_automation).trim();
+    if (value.triggered_disarm_script && String(value.triggered_disarm_script).trim() !== '') {
+      nextTriggered.disarm_script = String(value.triggered_disarm_script).trim();
     } else {
-      delete nextTriggered.disarm_automation;
+      delete nextTriggered.disarm_script;
     }
+    delete (nextTriggered as any).disarm_automation;
 
     this.emitConfigChanged({
       ...this.config,
@@ -1016,8 +1023,8 @@ export class GuardianAlertsCardEditor extends LitElement {
       template: (this.config.default_alert?.template || 'SECURE').toUpperCase(),
       icon: this.config.default_alert?.icon || 'mdi:shield-check',
       keypad_enabled: keypadEnabled,
-      keypad_arm_automation: keypadCfg?.arm_automation || '',
-      keypad_away_automation: keypadCfg?.away_automation || '',
+      keypad_arm_script: keypadCfg?.arm_script || '',
+      keypad_away_script: keypadCfg?.away_script || '',
       keypad_entity: keypadCfg?.entity || '',
       keypad_arm_delay: Math.max(0, Math.floor(Number(keypadCfg?.arm_delay ?? 0))),
       keypad_chime: normalizeChimeType(keypadCfg?.chime),
@@ -1029,7 +1036,7 @@ export class GuardianAlertsCardEditor extends LitElement {
     const isTriggeredOpen = this.expandedRuleIndex === -2;
     const triggeredAlarmData = {
       triggered_enabled: triggeredEnabled,
-      triggered_disarm_automation: triggeredCfg?.disarm_automation || '',
+      triggered_disarm_script: triggeredCfg?.disarm_script || '',
       triggered_entity: triggeredCfg?.entity || '',
       triggered_message: triggeredCfg?.message ?? 'Alarm Triggered',
       triggered_template: (triggeredCfg?.template || 'CRITICAL').toUpperCase(),
@@ -1040,13 +1047,13 @@ export class GuardianAlertsCardEditor extends LitElement {
     const defaultSubtitleParts = [showDefault ? 'Enabled' : 'Disabled'];
     if (showDefault && keypadEnabled) {
       defaultSubtitleParts.push(
-        keypadCfg?.arm_automation ? `Arm: ${keypadCfg.arm_automation}` : 'Keypad enabled'
+        keypadCfg?.arm_script ? `Arm: ${keypadCfg.arm_script}` : 'Keypad enabled'
       );
     }
 
     const triggeredSubtitleParts = [triggeredEnabled ? 'Enabled' : 'Disabled'];
-    if (triggeredEnabled && triggeredCfg?.disarm_automation) {
-      triggeredSubtitleParts.push(`Disarm: ${triggeredCfg.disarm_automation}`);
+    if (triggeredEnabled && triggeredCfg?.disarm_script) {
+      triggeredSubtitleParts.push(`Disarm: ${triggeredCfg.disarm_script}`);
     }
 
     return html`
@@ -1204,11 +1211,15 @@ export class GuardianAlertsCardEditor extends LitElement {
           const severityColorVar =
             tpl.name === 'CRITICAL'
               ? 'var(--error-color, #ef4444)'
-              : tpl.name === 'WARNING'
+              : tpl.name === 'WARNING' || tpl.name === 'STRIPE'
                 ? 'var(--warning-color, #f59e0b)'
                 : tpl.name === 'SECURE'
                   ? 'var(--success-color, #22c55e)'
-                  : 'var(--info-color, #03a9f4)';
+                  : tpl.name === 'NEON'
+                    ? 'var(--accent-color, var(--primary-color, #a855f7))'
+                    : tpl.name === 'GLASS' || tpl.name === 'MINIMAL'
+                      ? 'var(--primary-color, #03a9f4)'
+                      : 'var(--info-color, #03a9f4)';
 
           return this.renderExpansionPanel({
             index,

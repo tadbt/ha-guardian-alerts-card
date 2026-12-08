@@ -1,7 +1,7 @@
 import { LitElement, PropertyValues, html, css, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { HomeAssistant } from 'custom-card-helpers';
-import { baseCardStyles, getTemplate } from './templates';
+import { AlertTemplates, baseCardStyles, getTemplate } from './templates';
 import { playChime } from './chime';
 import {
   AlertPriority,
@@ -734,14 +734,14 @@ export class GuardianAlertsCard extends LitElement {
   private async handleKeypadAction(mode: 'arm' | 'away'): Promise<void> {
     const keypadCfg = this.config?.default_alert?.keypad;
     const targetEntity = keypadCfg?.entity?.trim();
-    const armAutomation = keypadCfg?.arm_automation?.trim();
-    const awayAutomation = keypadCfg?.away_automation?.trim();
-    const selectedAutomation = mode === 'away' ? (awayAutomation || armAutomation) : armAutomation;
+    const armScript = keypadCfg?.arm_script?.trim();
+    const awayScript = keypadCfg?.away_script?.trim();
+    const selectedScript = mode === 'away' ? (awayScript || armScript) : armScript;
     const stateInfo = this.getKeypadStateInfo(targetEntity);
 
-    if (!selectedAutomation && !targetEntity) {
+    if (!selectedScript && !targetEntity) {
       this.keypadCode = '';
-      this.setKeypadFeedback('error', 'Select an arm automation in card settings');
+      this.setKeypadFeedback('error', 'Select an arm script in card settings');
       return;
     }
 
@@ -750,7 +750,7 @@ export class GuardianAlertsCard extends LitElement {
       return;
     }
 
-    if (!selectedAutomation && stateInfo.isAlarmPanel && stateInfo.codeFormat && stateInfo.codeArmRequired && !this.keypadCode) {
+    if (!selectedScript && stateInfo.isAlarmPanel && stateInfo.codeFormat && stateInfo.codeArmRequired && !this.keypadCode) {
       this.setKeypadFeedback('error', 'Enter passcode');
       return;
     }
@@ -768,7 +768,7 @@ export class GuardianAlertsCard extends LitElement {
           this.cancelArmDelay();
           void this.executeKeypadAction(
             pendingMode,
-            selectedAutomation,
+            selectedScript,
             targetEntity,
             pendingCode,
             keypadCfg?.chime
@@ -780,12 +780,12 @@ export class GuardianAlertsCard extends LitElement {
       return;
     }
 
-    await this.executeKeypadAction(mode, selectedAutomation, targetEntity, this.keypadCode, keypadCfg?.chime);
+    await this.executeKeypadAction(mode, selectedScript, targetEntity, this.keypadCode, keypadCfg?.chime);
   }
 
   private async handleDisarmAction(targetEntityOverride?: string): Promise<void> {
     const triggeredCfg = this.config?.triggered_alarm;
-    const disarmAutomation = triggeredCfg?.disarm_automation?.trim();
+    const disarmScript = triggeredCfg?.disarm_script?.trim();
     const targetEntity =
       targetEntityOverride?.trim() ||
       triggeredCfg?.entity?.trim() ||
@@ -802,14 +802,14 @@ export class GuardianAlertsCard extends LitElement {
       return;
     }
 
-    if (validPasscodes.length === 0 && !disarmAutomation && stateInfo.isAlarmPanel && stateInfo.codeFormat && !this.keypadCode) {
+    if (validPasscodes.length === 0 && !disarmScript && stateInfo.isAlarmPanel && stateInfo.codeFormat && !this.keypadCode) {
       this.setKeypadFeedback('error', 'Enter passcode');
       return;
     }
 
-    if (!disarmAutomation && !targetEntity) {
+    if (!disarmScript && !targetEntity) {
       this.keypadCode = '';
-      this.setKeypadFeedback('error', 'Select a disarm automation in Triggered Alarm settings');
+      this.setKeypadFeedback('error', 'Select a disarm script in Triggered Alarm settings');
       return;
     }
 
@@ -817,21 +817,21 @@ export class GuardianAlertsCard extends LitElement {
       this.cancelArmDelay();
     }
 
-    await this.executeKeypadAction('disarm', disarmAutomation, targetEntity, this.keypadCode, triggeredCfg?.chime);
+    await this.executeKeypadAction('disarm', disarmScript, targetEntity, this.keypadCode, triggeredCfg?.chime);
   }
 
   private async executeKeypadAction(
     mode: 'arm' | 'away' | 'disarm',
-    automationEntity: string | undefined,
+    scriptEntity: string | undefined,
     targetEntity: string | undefined,
     enteredCode: string,
     chimeOverride?: ChimeType
   ): Promise<void> {
-    if (automationEntity) {
+    if (scriptEntity) {
       const chime = chimeOverride ?? this.config?.default_alert?.keypad?.chime;
       try {
-        await this.hass.callService('automation', 'trigger', {
-          entity_id: automationEntity,
+        await this.hass.callService('script', 'turn_on', {
+          entity_id: scriptEntity,
         });
         if (chime && chime !== 'none') {
           playChime(chime);
@@ -842,7 +842,7 @@ export class GuardianAlertsCard extends LitElement {
         const errMsg =
           err && typeof err === 'object' && 'message' in err && typeof (err as { message?: unknown }).message === 'string'
             ? (err as { message: string }).message
-            : 'Failed to run automation';
+            : 'Failed to run script';
         this.setKeypadFeedback('error', errMsg);
       }
       return;
@@ -960,16 +960,16 @@ export class GuardianAlertsCard extends LitElement {
   private renderKeypadDropdown() {
     const keypadCfg = this.config?.default_alert?.keypad;
     const targetEntity = keypadCfg?.entity?.trim();
-    const armAutomation = keypadCfg?.arm_automation?.trim();
-    const awayAutomation = keypadCfg?.away_automation?.trim();
+    const armScript = keypadCfg?.arm_script?.trim();
+    const awayScript = keypadCfg?.away_script?.trim();
     const stateInfo = this.getKeypadStateInfo(targetEntity);
     const maskedDots = '•'.repeat(this.keypadCode.length);
 
-    const showArm = Boolean(armAutomation) || (!awayAutomation && stateInfo.supportsArmHome);
-    const showAway = Boolean(awayAutomation) || (!armAutomation && stateInfo.supportsArmAway);
+    const showArm = Boolean(armScript) || (!awayScript && stateInfo.supportsArmHome);
+    const showAway = Boolean(awayScript) || (!armScript && stateInfo.supportsArmAway);
     const requiresArmCode =
-      !armAutomation &&
-      !awayAutomation &&
+      !armScript &&
+      !awayScript &&
       stateInfo.isAlarmPanel &&
       Boolean(stateInfo.codeFormat) &&
       stateInfo.codeArmRequired;
@@ -1060,13 +1060,13 @@ export class GuardianAlertsCard extends LitElement {
 
   private renderDisarmKeypadDropdown(targetEntity?: string) {
     const triggeredCfg = this.config?.triggered_alarm;
-    const disarmAutomation = triggeredCfg?.disarm_automation?.trim();
+    const disarmScript = triggeredCfg?.disarm_script?.trim();
     const stateInfo = this.getKeypadStateInfo(targetEntity);
     const hasPasscodes = (triggeredCfg?.passcodes || []).some((c) => String(c).trim().length > 0);
     const maskedDots = '•'.repeat(this.keypadCode.length);
 
     const requiresDisarmCode =
-      hasPasscodes || (!disarmAutomation && stateInfo.isAlarmPanel && Boolean(stateInfo.codeFormat));
+      hasPasscodes || (!disarmScript && stateInfo.isAlarmPanel && Boolean(stateInfo.codeFormat));
 
     return html`
       <div
@@ -1405,10 +1405,7 @@ export class GuardianAlertsCard extends LitElement {
 
   static styles = [
     baseCardStyles,
-    getTemplate('SECURE').styles,
-    getTemplate('INFO').styles,
-    getTemplate('WARNING').styles,
-    getTemplate('CRITICAL').styles,
+    ...Object.values(AlertTemplates).map((tpl) => tpl.styles),
     css`
       .card-container {
         display: flex;
