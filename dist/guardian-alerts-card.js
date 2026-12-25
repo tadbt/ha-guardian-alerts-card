@@ -253,14 +253,14 @@ var C = class extends HTMLElement {
 };
 C.elementStyles = [], C.shadowRootOptions = { mode: "open" }, C[y("elementProperties")] = /* @__PURE__ */ new Map(), C[y("finalized")] = /* @__PURE__ */ new Map(), v?.({ ReactiveElement: C }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var w = globalThis, ee = (e) => e, T = w.trustedTypes, te = T ? T.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ne = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, re = "?" + E, ie = `<${re}>`, D = document, O = () => D.createComment(""), k = (e) => e === null || typeof e != "object" && typeof e != "function", A = Array.isArray, ae = (e) => A(e) || typeof e?.[Symbol.iterator] == "function", j = "[ 	\n\f\r]", M = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, oe = /-->/g, se = />/g, N = RegExp(`>|${j}(?:([^\\s"'>=/]+)(${j}*=${j}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, ue = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
+var w = globalThis, T = (e) => e, E = w.trustedTypes, ee = E ? E.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, te = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, ne = "?" + D, re = `<${ne}>`, O = document, k = () => O.createComment(""), A = (e) => e === null || typeof e != "object" && typeof e != "function", ie = Array.isArray, ae = (e) => ie(e) || typeof e?.[Symbol.iterator] == "function", j = "[ 	\n\f\r]", M = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, oe = /-->/g, se = />/g, N = RegExp(`>|${j}(?:([^\\s"'>=/]+)(${j}*=${j}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, ue = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), F = Symbol.for("lit-noChange"), I = Symbol.for("lit-nothing"), de = /* @__PURE__ */ new WeakMap(), L = D.createTreeWalker(D, 129);
+}))(1), F = Symbol.for("lit-noChange"), I = Symbol.for("lit-nothing"), de = /* @__PURE__ */ new WeakMap(), L = O.createTreeWalker(O, 129);
 function fe(e, t) {
-	if (!A(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return te === void 0 ? t : te.createHTML(t);
+	if (!ie(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return ee === void 0 ? t : ee.createHTML(t);
 }
 var pe = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = M;
@@ -268,7 +268,7 @@ var pe = (e, t) => {
 		let n = e[t], s, c, l = -1, u = 0;
 		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === M ? c[1] === "!--" ? o = oe : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = N) : (ue.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = N) : o = se : o === N ? c[0] === ">" ? (o = i ?? M, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? N : c[3] === "\"" ? le : ce) : o === le || o === ce ? o = N : o === oe || o === se ? o = M : (o = N, i = void 0);
 		let d = o === N && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === M ? n + ie : l >= 0 ? (r.push(s), n.slice(0, l) + ne + n.slice(l) + E + d) : n + E + (l === -2 ? t : d);
+		a += o === M ? n + re : l >= 0 ? (r.push(s), n.slice(0, l) + te + n.slice(l) + D + d) : n + D + (l === -2 ? t : d);
 	}
 	return [fe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
 }, R = class e {
@@ -282,8 +282,8 @@ var pe = (e, t) => {
 		}
 		for (; (i = L.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ne)) {
-					let t = u[o++], n = i.getAttribute(e).split(E), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(te)) {
+					let t = u[o++], n = i.getAttribute(e).split(D), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
@@ -291,45 +291,45 @@ var pe = (e, t) => {
 						strings: n,
 						ctor: r[1] === "." ? he : r[1] === "?" ? ge : r[1] === "@" ? _e : V
 					}), i.removeAttribute(e);
-				} else e.startsWith(E) && (c.push({
+				} else e.startsWith(D) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
 				if (ue.test(i.tagName)) {
-					let e = i.textContent.split(E), t = e.length - 1;
+					let e = i.textContent.split(D), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = T ? T.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], O()), L.nextNode(), c.push({
+						i.textContent = E ? E.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], k()), L.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], O());
+						i.append(e[t], k());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === re) c.push({
+				if (i.data === ne) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(E, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(D, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += E.length - 1;
+					}), e += D.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = D.createElement("template");
+		let n = O.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
 function z(e, t, n = e, r) {
 	if (t === F) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = k(t) ? void 0 : t._$litDirective$;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = A(t) ? void 0 : t._$litDirective$;
 	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = z(e, i._$AS(e, t.values), i, r)), t;
 }
 var me = class {
@@ -343,7 +343,7 @@ var me = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? D).importNode(t, !0);
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? O).importNode(t, !0);
 		L.currentNode = r;
 		let i = L.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
@@ -353,7 +353,7 @@ var me = class {
 			}
 			a !== s?.index && (i = L.nextNode(), a++);
 		}
-		return L.currentNode = D, r;
+		return L.currentNode = O, r;
 	}
 	p(e) {
 		let t = 0;
@@ -377,7 +377,7 @@ var me = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = z(this, e, t), k(e) ? e === I || e == null || e === "" ? (this._$AH !== I && this._$AR(), this._$AH = I) : e !== this._$AH && e !== F && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ae(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = z(this, e, t), A(e) ? e === I || e == null || e === "" ? (this._$AH !== I && this._$AR(), this._$AH = I) : e !== this._$AH && e !== F && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ae(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,7 +386,7 @@ var me = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== I && k(this._$AH) ? this._$AA.nextSibling.data = e : this.T(D.createTextNode(e)), this._$AH = e;
+		this._$AH !== I && A(this._$AH) ? this._$AA.nextSibling.data = e : this.T(O.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
 		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = R.createElement(fe(n.h, n.h[0]), this.options)), n);
@@ -401,15 +401,15 @@ var me = class {
 		return t === void 0 && de.set(e.strings, t = new R(e)), t;
 	}
 	k(t) {
-		A(this._$AH) || (this._$AH = [], this._$AR());
+		ie(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(O()), this.O(O()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(k()), this.O(k()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = ee(e).nextSibling;
-			ee(e).remove(), e = t;
+			let t = T(e).nextSibling;
+			T(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
@@ -427,10 +427,10 @@ var me = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = z(this, e, t, 0), a = !k(e) || e !== this._$AH && e !== F, a && (this._$AH = e);
+		if (i === void 0) e = z(this, e, t, 0), a = !A(e) || e !== this._$AH && e !== F, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = z(this, r[n + o], t, o), s === F && (s = this._$AH[o]), a ||= !k(s) || s !== this._$AH[o], s === I ? e = I : e !== I && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = z(this, r[n + o], t, o), s === F && (s = this._$AH[o]), a ||= !A(s) || s !== this._$AH[o], s === I ? e = I : e !== I && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
@@ -479,7 +479,7 @@ var be = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new B(t.insertBefore(O(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new B(t.insertBefore(k(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
 }, H = globalThis, U = class extends C {
@@ -561,6 +561,7 @@ var Te = {
 	defaultIcon: "mdi:shield-check",
 	styles: o`
     /* SECURE remains static (no flashing) with a green theme-aware accent color */
+    .severity-secure,
     .template-secure {
       --template-accent-color: var(
         --success-color,
@@ -571,11 +572,12 @@ var Te = {
       --facet-alpha-soft: 10%;
     }
   `
-}, Ee = {
+}, K = {
 	name: "INFO",
 	defaultIcon: "mdi:information-outline",
 	styles: o`
     /* INFO remains static (no flashing) and adapts to HA theme info/primary/icon colors */
+    .severity-info,
     .template-info {
       --template-accent-color: var(
         --info-color,
@@ -586,10 +588,11 @@ var Te = {
       --facet-alpha-soft: 8%;
     }
   `
-}, De = {
+}, Ee = {
 	name: "WARNING",
 	defaultIcon: "mdi:alert",
 	styles: o`
+    .severity-warning,
     .template-warning {
       --template-accent-color: var(
         --warning-color,
@@ -601,6 +604,7 @@ var Te = {
       animation: origami-warning-flash 3.8s infinite ease-in-out;
     }
 
+    .severity-warning .icon-wrap ha-icon,
     .template-warning .icon-wrap ha-icon {
       animation: origami-warning-icon 3.8s infinite ease-in-out;
     }
@@ -627,10 +631,11 @@ var Te = {
       }
     }
   `
-}, Oe = {
+}, De = {
 	name: "CRITICAL",
 	defaultIcon: "mdi:shield-alert",
 	styles: o`
+    .severity-critical,
     .template-critical {
       --template-accent-color: var(
         --error-color,
@@ -642,6 +647,7 @@ var Te = {
       animation: origami-critical-flash 2.6s infinite ease-in-out;
     }
 
+    .severity-critical .icon-wrap ha-icon,
     .template-critical .icon-wrap ha-icon {
       animation: origami-critical-icon 2.6s infinite ease-in-out;
     }
@@ -668,7 +674,7 @@ var Te = {
       }
     }
   `
-}, ke = {
+}, Oe = {
 	name: "GLASS",
 	defaultIcon: "mdi:blur",
 	styles: o`
@@ -677,17 +683,22 @@ var Te = {
         --primary-color,
         var(--info-color, #38bdf8)
       );
+    }
+
+    .theme-glass,
+    .template-glass {
       --surface-tint: 8%;
-      background: color-mix(in srgb, var(--base-surface) 72%, transparent);
+      background: color-mix(in srgb, var(--template-accent-color, #38bdf8) 10%, color-mix(in srgb, var(--base-surface) 72%, transparent));
       backdrop-filter: blur(14px) saturate(140%);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid color-mix(in srgb, var(--template-accent-color) 28%, rgba(255, 255, 255, 0.22));
+      border: 1px solid color-mix(in srgb, var(--template-accent-color, #38bdf8) 32%, rgba(255, 255, 255, 0.22));
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.25),
         0 8px 24px rgba(0, 0, 0, 0.14);
       padding-bottom: 14px;
     }
 
+    .theme-glass::before,
     .template-glass::before {
       background: linear-gradient(
         125deg,
@@ -696,15 +707,17 @@ var Te = {
       );
     }
 
+    .theme-glass .bottom-ribbon,
     .template-glass .bottom-ribbon {
       display: none;
     }
 
+    .theme-glass .icon-wrap,
     .template-glass .icon-wrap {
       border-radius: 50%;
     }
   `
-}, Ae = {
+}, ke = {
 	name: "MINIMAL",
 	defaultIcon: "mdi:bell-outline",
 	styles: o`
@@ -713,27 +726,34 @@ var Te = {
         --primary-color,
         var(--secondary-text-color, #64748b)
       );
+    }
+
+    .theme-minimal,
+    .template-minimal {
       background: var(--base-surface);
       border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.2));
-      border-left: 4px solid var(--template-accent-color);
+      border-left: 4px solid var(--template-accent-color, #64748b);
       box-shadow: none;
       padding: 12px 16px;
     }
 
+    .theme-minimal::before,
     .template-minimal::before {
       display: none;
     }
 
+    .theme-minimal .bottom-ribbon,
     .template-minimal .bottom-ribbon {
       display: none;
     }
 
+    .theme-minimal .icon-wrap,
     .template-minimal .icon-wrap {
-      background: color-mix(in srgb, var(--template-accent-color) 12%, transparent);
+      background: color-mix(in srgb, var(--template-accent-color, #64748b) 12%, transparent);
       box-shadow: none;
     }
   `
-}, je = {
+}, Ae = {
 	name: "NEON",
 	defaultIcon: "mdi:lightning-bolt",
 	styles: o`
@@ -742,28 +762,34 @@ var Te = {
         --accent-color,
         var(--primary-color, #a855f7)
       );
+    }
+
+    .theme-neon,
+    .template-neon {
       --surface-tint: 16%;
       --facet-alpha-strong: 24%;
       --facet-alpha-soft: 14%;
-      border: 1px solid color-mix(in srgb, var(--template-accent-color) 65%, transparent);
+      border: 1px solid color-mix(in srgb, var(--template-accent-color, #a855f7) 65%, transparent);
       box-shadow:
-        0 0 14px color-mix(in srgb, var(--template-accent-color) 28%, transparent),
-        inset 0 0 18px color-mix(in srgb, var(--template-accent-color) 16%, transparent);
+        0 0 14px color-mix(in srgb, var(--template-accent-color, #a855f7) 28%, transparent),
+        inset 0 0 18px color-mix(in srgb, var(--template-accent-color, #a855f7) 16%, transparent);
     }
 
+    .theme-neon .icon-wrap,
     .template-neon .icon-wrap {
-      box-shadow: 0 0 12px color-mix(in srgb, var(--template-accent-color) 40%, transparent);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--template-accent-color, #a855f7) 40%, transparent);
       animation: neon-icon-glow 2.8s infinite ease-in-out;
     }
 
+    .theme-neon .bottom-ribbon,
     .template-neon .bottom-ribbon {
       background: linear-gradient(
         90deg,
-        var(--template-accent-color),
-        color-mix(in srgb, var(--template-accent-color) 55%, #ffffff),
-        var(--template-accent-color)
+        var(--template-accent-color, #a855f7),
+        color-mix(in srgb, var(--template-accent-color, #a855f7) 55%, #ffffff),
+        var(--template-accent-color, #a855f7)
       );
-      box-shadow: 0 0 10px var(--template-accent-color);
+      box-shadow: 0 0 10px var(--template-accent-color, #a855f7);
     }
 
     @keyframes neon-icon-glow {
@@ -775,7 +801,7 @@ var Te = {
       }
     }
   `
-}, Me = {
+}, je = {
 	name: "STRIPE",
 	defaultIcon: "mdi:alert-rhombus-outline",
 	styles: o`
@@ -784,33 +810,39 @@ var Te = {
         --warning-color,
         var(--state-active-color, #f59e0b)
       );
+    }
+
+    .theme-stripe,
+    .template-stripe {
       --surface-tint: 12%;
       --facet-alpha-strong: 18%;
       --facet-alpha-soft: 8%;
     }
 
+    .theme-stripe::before,
     .template-stripe::before {
       background: repeating-linear-gradient(
         -45deg,
         transparent,
         transparent 12px,
-        color-mix(in srgb, var(--template-accent-color) 8%, transparent) 12px,
-        color-mix(in srgb, var(--template-accent-color) 8%, transparent) 24px
+        color-mix(in srgb, var(--template-accent-color, #f59e0b) 8%, transparent) 12px,
+        color-mix(in srgb, var(--template-accent-color, #f59e0b) 8%, transparent) 24px
       );
     }
 
+    .theme-stripe .bottom-ribbon,
     .template-stripe .bottom-ribbon {
       height: 7px;
       background: repeating-linear-gradient(
         -45deg,
-        var(--template-accent-color),
-        var(--template-accent-color) 10px,
-        color-mix(in srgb, var(--template-accent-color) 40%, var(--base-surface)) 10px,
-        color-mix(in srgb, var(--template-accent-color) 40%, var(--base-surface)) 20px
+        var(--template-accent-color, #f59e0b),
+        var(--template-accent-color, #f59e0b) 10px,
+        color-mix(in srgb, var(--template-accent-color, #f59e0b) 40%, var(--base-surface)) 10px,
+        color-mix(in srgb, var(--template-accent-color, #f59e0b) 40%, var(--base-surface)) 20px
       );
     }
   `
-}, Ne = o`
+}, Me = o`
   :host {
     display: block;
     --base-surface: var(--ha-card-background, var(--card-background-color, #1e293b));
@@ -1073,22 +1105,47 @@ var Te = {
     color: var(--primary-text-color, #f3f4f6);
     border-color: rgba(255, 255, 255, 0.14);
   }
-`, K = {
+`, Ne = {
 	SECURE: Te,
-	INFO: Ee,
-	WARNING: De,
-	CRITICAL: Oe,
-	GLASS: ke,
-	MINIMAL: Ae,
-	NEON: je,
-	STRIPE: Me
-};
-function Pe(e) {
-	return K[(e || "INFO").toUpperCase()] || K.INFO;
+	INFO: K,
+	WARNING: Ee,
+	CRITICAL: De,
+	GLASS: Oe,
+	MINIMAL: ke,
+	NEON: Ae,
+	STRIPE: je
+}, Pe = {
+	SECURE: Te,
+	INFO: K,
+	WARNING: Ee,
+	CRITICAL: De
+}, Fe = /* @__PURE__ */ new Set([
+	"ORIGAMI",
+	"GLASS",
+	"MINIMAL",
+	"NEON",
+	"STRIPE"
+]);
+function Ie(e) {
+	let t = (e || "ORIGAMI").toUpperCase();
+	return Fe.has(t) ? t : "ORIGAMI";
+}
+function Le(e, t) {
+	let n = (t || "INFO").toUpperCase(), r = n === "GLASS" || n === "MINIMAL" || n === "NEON" || n === "STRIPE";
+	return e && Fe.has(e.toUpperCase()) ? {
+		theme: e.toUpperCase(),
+		severity: Pe[r ? n === "STRIPE" ? "WARNING" : "INFO" : n] || K
+	} : r ? {
+		theme: n,
+		severity: n === "STRIPE" ? Ee : K
+	} : {
+		theme: "ORIGAMI",
+		severity: Pe[n] || K
+	};
 }
 // src/chime.ts
 var q = null;
-function Fe() {
+function Re() {
 	if (typeof window > "u") return null;
 	let e = window.AudioContext || window.webkitAudioContext;
 	return e ? (q ||= new e(), q.state === "suspended" && q.resume().catch(() => {}), q) : null;
@@ -1105,7 +1162,7 @@ function Y(e) {
 function X(e) {
 	let t = Y(e);
 	if (t !== "none") try {
-		let e = Fe();
+		let e = Re();
 		if (!e) return;
 		t === "soft_chime" ? (J(e, 523.25, 0, .28, "sine", .2), J(e, 783.99, .14, .45, "triangle", .22)) : t === "double_beep" ? (J(e, 880, 0, .11, "sine", .22), J(e, 880, .16, .14, "sine", .22)) : t === "urgent_alarm" && (J(e, 987.77, 0, .14, "sawtooth", .16), J(e, 1318.51, .15, .14, "sawtooth", .18), J(e, 987.77, .3, .14, "sawtooth", .16), J(e, 1318.51, .45, .22, "sawtooth", .2));
 	} catch {}
@@ -1118,108 +1175,113 @@ function Z(e, t, n, r) {
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/editor.ts
-var Ie = {
+var ze = {
 	P1: 1,
 	P2: 2,
 	P3: 3,
 	P4: 4
-}, Le = [
+}, Be = [
 	{
 		value: "P1",
-		label: "P1 — Highest Priority (Top of Alert List)"
+		label: "P1 — Highest"
 	},
 	{
 		value: "P2",
-		label: "P2 — High Priority"
+		label: "P2 — High"
 	},
 	{
 		value: "P3",
-		label: "P3 — Medium Priority"
+		label: "P3 — Medium"
 	},
 	{
 		value: "P4",
-		label: "P4 — Low Priority"
+		label: "P4 — Low"
 	}
-], Re = [
+], Ve = [
 	{
-		value: "SECURE",
-		label: "SECURE (Green — Static Shield)"
-	},
-	{
-		value: "INFO",
-		label: "INFO (Blue — Static Origami)"
-	},
-	{
-		value: "WARNING",
-		label: "WARNING (Amber — Slow Flash)"
-	},
-	{
-		value: "CRITICAL",
-		label: "CRITICAL (Red — Slow Flash)"
+		value: "ORIGAMI",
+		label: "Origami (Folded Paper)"
 	},
 	{
 		value: "GLASS",
-		label: "GLASS (Frosted Translucent)"
+		label: "Glass (Frosted Blur)"
 	},
 	{
 		value: "MINIMAL",
-		label: "MINIMAL (Clean Left Accent Bar)"
+		label: "Minimal (Left Accent)"
 	},
 	{
 		value: "NEON",
-		label: "NEON (Glowing Cyber Accent)"
+		label: "Neon (Glowing Cyber)"
 	},
 	{
 		value: "STRIPE",
-		label: "STRIPE (Diagonal Caution Stripes)"
+		label: "Stripe (Caution Stripes)"
 	}
-], ze = [
+], He = [
+	{
+		value: "CRITICAL",
+		label: "Critical (Red · Flash)"
+	},
+	{
+		value: "WARNING",
+		label: "Warning (Amber · Flash)"
+	},
+	{
+		value: "SECURE",
+		label: "Green (Secure · Static)"
+	},
+	{
+		value: "INFO",
+		label: "Info (Blue · Static)"
+	}
+], Ue = [
 	{
 		value: "equals",
-		label: "Equal (=) — Matches any selected state"
+		label: "Equals (=)"
 	},
 	{
 		value: "not_equals",
-		label: "Not Equal (≠) — Does not match selected state(s)"
+		label: "Not Equal (≠)"
 	},
 	{
 		value: "contains",
-		label: "Contains — State contains text"
+		label: "Contains"
 	},
 	{
 		value: "gt",
-		label: "Greater Than (>) — Numeric value above"
+		label: "Greater Than (>)"
 	},
 	{
 		value: "gte",
-		label: "Greater or Equal (≥) — Numeric value at or above"
+		label: "Greater or Equal (≥)"
 	},
 	{
 		value: "lt",
-		label: "Less Than (<) — Numeric value below"
+		label: "Less Than (<)"
 	},
 	{
 		value: "lte",
-		label: "Less or Equal (≤) — Numeric value at or below"
+		label: "Less or Equal (≤)"
 	}
-], Be = [
+], We = [
 	{
 		value: "none",
 		label: "None (Silent)"
 	},
 	{
 		value: "soft_chime",
-		label: "Soft Chime (Warm Two-Tone Bell)"
+		label: "Soft Chime"
 	},
 	{
 		value: "double_beep",
-		label: "Double Beep (Crisp Alert Pip)"
+		label: "Double Beep"
 	},
 	{
 		value: "urgent_alarm",
-		label: "Urgent Alarm (High-Priority Pulse)"
+		label: "Urgent Alarm"
 	}
-], Ve = {
+], Ge = {
 	binary_sensor: [
 		"on",
 		"off",
@@ -1340,7 +1402,23 @@ var Ie = {
 	]
 }, Q = class extends U {
 	constructor(...e) {
-		super(...e), this.expandedRuleIndex = 0, this.revealPasscodes = !1, this.defaultSchemaCache = /* @__PURE__ */ new Map(), this.triggeredSchemaCache = /* @__PURE__ */ new Map(), this.ruleSchemaCache = /* @__PURE__ */ new Map(), this.computeLabel = (e) => e.label || e.name, this.computeHelper = (e) => e.helper || "";
+		super(...e), this.expandedRuleIndex = 0, this.revealPasscodes = !1, this.defaultSchemaCache = /* @__PURE__ */ new Map(), this.triggeredSchemaCache = /* @__PURE__ */ new Map(), this.ruleSchemaCache = /* @__PURE__ */ new Map(), this.computeLabel = (e) => e.label || e.name, this.computeHelper = (e) => e.helper || "", this.overallSchema = [{
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "theme",
+				label: "Card Theme",
+				helper: "Visual style applied to all alert cards",
+				selector: { select: {
+					mode: "dropdown",
+					options: Ve
+				} }
+			}, {
+				name: "show_last_changed",
+				label: "Show Last Changed Time",
+				selector: { boolean: {} }
+			}]
+		}];
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.ensureHaComponentsLoaded();
@@ -1358,6 +1436,8 @@ var Ie = {
 		let t = Array.isArray(e?.alerts) ? e.alerts.map((e) => ({ ...e })) : [];
 		this.config = {
 			...e,
+			theme: Ie(e?.theme),
+			show_last_changed: e?.show_last_changed ?? !0,
 			show_default_alert: e?.show_default_alert ?? !0,
 			default_alert: {
 				template: "SECURE",
@@ -1377,7 +1457,7 @@ var Ie = {
 			idx: t
 		}));
 		n.sort((e, t) => {
-			let n = Ie[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = Ie[(t.rule.priority || "P2").toUpperCase()] ?? 2;
+			let n = ze[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = ze[(t.rule.priority || "P2").toUpperCase()] ?? 2;
 			return n === r ? e.idx - t.idx : n - r;
 		});
 		let r = t === void 0 ? this.expandedRuleIndex : n.findIndex((e) => e.idx === t);
@@ -1471,9 +1551,9 @@ var Ie = {
 				for (let e of t) if (Array.isArray(e)) for (let t of e) i(String(t));
 			}
 			let r = e.includes(".") ? e.split(".")[0] : "";
-			if (r && Ve[r]) {
+			if (r && Ge[r]) {
 				a = !0;
-				for (let e of Ve[r]) i(e);
+				for (let e of Ge[r]) i(e);
 			}
 			if ((r === "person" || r === "device_tracker") && this.hass?.states) for (let [e, t] of Object.entries(this.hass.states)) e.startsWith("zone.") && e !== "zone.home" && t?.attributes?.friendly_name && i(String(t.attributes.friendly_name));
 		}
@@ -1490,6 +1570,16 @@ var Ie = {
 		]) i(e);
 		return r;
 	}
+	onOverallFormChanged(e) {
+		if (e.stopPropagation(), !this.config) return;
+		let t = e.detail?.value;
+		t && this.emitConfigChanged({
+			...this.config,
+			type: this.config.type || "custom:guardian-alerts-card",
+			theme: Ie(t.theme),
+			show_last_changed: t.show_last_changed !== !1
+		});
+	}
 	getDefaultAlertSchema(e, t) {
 		let n = `${e}:${t}`, r = this.defaultSchemaCache.get(n);
 		if (r) return r;
@@ -1499,57 +1589,70 @@ var Ie = {
 			selector: { boolean: {} }
 		}];
 		return e && (i.push({
-			name: "message",
-			label: "Default Secured Message",
-			selector: { text: {} }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "message",
+				label: "Message",
+				selector: { text: {} }
+			}, {
+				name: "template",
+				label: "Color",
+				selector: { select: {
+					mode: "dropdown",
+					options: He
+				} }
+			}]
 		}, {
-			name: "template",
-			label: "Default Banner Color / Template",
-			selector: { select: {
-				mode: "dropdown",
-				options: Re
-			} }
-		}, {
-			name: "icon",
-			label: "Default Shield Icon",
-			selector: { icon: { placeholder: "mdi:shield-check" } }
-		}, {
-			name: "keypad_enabled",
-			label: "Show Keypad Button on Secure Card",
-			selector: { boolean: {} }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "icon",
+				label: "Icon",
+				selector: { icon: { placeholder: "mdi:shield-check" } }
+			}, {
+				name: "keypad_enabled",
+				label: "Show Keypad Button",
+				selector: { boolean: {} }
+			}]
 		}), t && i.push({
-			name: "keypad_arm_script",
-			label: "Set Alarm (Arm) Script",
-			helper: "Existing Home Assistant script to run when setting/arming the alarm",
-			selector: { entity: { domain: "script" } }
-		}, {
-			name: "keypad_away_script",
-			label: "Arm Away Script (Optional)",
-			helper: "Optional script to run when Away is pressed (uses Arm script if blank)",
-			selector: { entity: { domain: "script" } }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "keypad_arm_script",
+				label: "Arm Script",
+				selector: { entity: { domain: "script" } }
+			}, {
+				name: "keypad_away_script",
+				label: "Arm Away Script (Optional)",
+				selector: { entity: { domain: "script" } }
+			}]
 		}, {
 			name: "keypad_entity",
 			label: "Alarm Status Entity (Optional)",
-			helper: "Optional alarm_control_panel entity to display live status (Disarmed / Armed) and switch to Armed view",
+			helper: "Tracks live Disarmed / Armed status",
 			selector: { entity: { domain: "alarm_control_panel" } }
 		}, {
-			name: "keypad_chime",
-			label: "Chime on Arm / Away",
-			selector: { select: {
-				mode: "dropdown",
-				options: Be
-			} }
-		}, {
-			name: "keypad_arm_delay",
-			label: "Arm Delay (seconds)",
-			helper: "Optional countdown in seconds before arming (0 = immediate)",
-			selector: { number: {
-				min: 0,
-				max: 300,
-				step: 1,
-				mode: "box",
-				unit_of_measurement: "s"
-			} }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "keypad_chime",
+				label: "Arm / Away Chime",
+				selector: { select: {
+					mode: "dropdown",
+					options: We
+				} }
+			}, {
+				name: "keypad_arm_delay",
+				label: "Arm Delay (s)",
+				selector: { number: {
+					min: 0,
+					max: 300,
+					step: 1,
+					mode: "box",
+					unit_of_measurement: "s"
+				} }
+			}]
 		})), this.defaultSchemaCache.set(n, i), i;
 	}
 	getTriggeredAlarmSchema(e) {
@@ -1557,115 +1660,132 @@ var Ie = {
 		if (t) return t;
 		let n = [{
 			name: "triggered_enabled",
-			label: "Show Triggered Alarm Disarm Card when alarm is triggered",
+			label: "Show Disarm Card when alarm is triggered",
 			selector: { boolean: {} }
 		}];
 		return e && n.push({
-			name: "triggered_disarm_script",
-			label: "Disable Alarm (Disarm) Script",
-			helper: "Existing Home Assistant script to run when disabling/disarming the alarm",
-			selector: { entity: { domain: "script" } }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "triggered_disarm_script",
+				label: "Disarm Script",
+				selector: { entity: { domain: "script" } }
+			}, {
+				name: "triggered_entity",
+				label: "Alarm Status Entity (Optional)",
+				selector: { entity: { domain: "alarm_control_panel" } }
+			}]
 		}, {
-			name: "triggered_entity",
-			label: "Alarm Status Entity (Optional)",
-			helper: "Optional alarm_control_panel entity to monitor for triggered state (defaults to Secure Card status entity if blank)",
-			selector: { entity: { domain: "alarm_control_panel" } }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "triggered_message",
+				label: "Message",
+				selector: { text: {} }
+			}, {
+				name: "triggered_template",
+				label: "Color",
+				selector: { select: {
+					mode: "dropdown",
+					options: He
+				} }
+			}]
 		}, {
-			name: "triggered_message",
-			label: "Triggered Alarm Message",
-			selector: { text: {} }
-		}, {
-			name: "triggered_template",
-			label: "Banner Color / Template",
-			selector: { select: {
-				mode: "dropdown",
-				options: Re
-			} }
-		}, {
-			name: "triggered_icon",
-			label: "Triggered Alarm Icon",
-			selector: { icon: { placeholder: "mdi:shield-alert" } }
-		}, {
-			name: "triggered_chime",
-			label: "Chime on Disarm",
-			selector: { select: {
-				mode: "dropdown",
-				options: Be
-			} }
+			name: "",
+			type: "grid",
+			schema: [{
+				name: "triggered_icon",
+				label: "Icon",
+				selector: { icon: { placeholder: "mdi:shield-alert" } }
+			}, {
+				name: "triggered_chime",
+				label: "Disarm Chime",
+				selector: { select: {
+					mode: "dropdown",
+					options: We
+				} }
+			}]
 		}), this.triggeredSchemaCache.set(e, n), n;
 	}
 	getRuleSchema(e, t, n, r) {
 		let i = e.join(","), a = this.getStateOptionsForEntities(e, n), o = a.map((e) => e.value).join("|"), s = `${i}::${t}::${r || ""}::${o}`, c = this.ruleSchemaCache.get(s);
 		if (c) return c;
-		let l = r ? `Trigger State(s) / Value(s) (Current: ${r})` : "Trigger State(s) / Value(s)", u = [
+		let l = r ? `Trigger States (Now: ${r})` : "Trigger States", u = [
 			{
-				name: "priority",
-				label: "Priority Level (Reorders alerts: P1 first -> P4 last)",
-				selector: { select: {
-					mode: "dropdown",
-					options: Le
-				} }
-			},
-			{
-				name: "template",
-				label: "Alert Template / Severity Color",
-				selector: { select: {
-					mode: "dropdown",
-					options: Re
-				} }
+				name: "",
+				type: "grid",
+				schema: [{
+					name: "priority",
+					label: "Priority",
+					selector: { select: {
+						mode: "dropdown",
+						options: Be
+					} }
+				}, {
+					name: "template",
+					label: "Color",
+					selector: { select: {
+						mode: "dropdown",
+						options: He
+					} }
+				}]
 			},
 			{
 				name: "entities",
-				label: "Entities to Monitor (Select one or more sensors/entities)",
-				helper: "Alert triggers independently for any selected entity that matches the state below",
+				label: "Entities to Monitor",
 				required: !0,
 				selector: { entity: { multiple: !0 } }
 			},
 			{
-				name: "operator",
-				label: "State Match Condition",
-				selector: { select: {
-					mode: "dropdown",
-					options: ze
-				} }
+				name: "",
+				type: "grid",
+				schema: [{
+					name: "operator",
+					label: "Condition",
+					selector: { select: {
+						mode: "dropdown",
+						options: Ue
+					} }
+				}, {
+					name: "states",
+					label: l,
+					required: !0,
+					selector: { select: {
+						multiple: !0,
+						custom_value: !0,
+						mode: "dropdown",
+						options: a
+					} }
+				}]
 			},
 			{
-				name: "states",
-				label: l,
-				helper: "Select one or more states, or type any custom value/text and press Enter",
-				required: !0,
-				selector: { select: {
-					multiple: !0,
-					custom_value: !0,
-					mode: "dropdown",
-					options: a
-				} }
+				name: "",
+				type: "grid",
+				schema: [{
+					name: "for",
+					label: "Delay (For)",
+					selector: { duration: {} }
+				}, {
+					name: "chime",
+					label: "Chime",
+					selector: { select: {
+						mode: "dropdown",
+						options: We
+					} }
+				}]
 			},
 			{
-				name: "for",
-				label: "Time in State Before Alerting (hh:mm:ss)",
-				helper: "How long an entity must stay in the matching state before the alert shows (00:00:00 = immediately)",
-				selector: { duration: {} }
-			},
-			{
-				name: "chime",
-				label: "Chime Notification Sound (Plays when alert activates)",
-				helper: "Selecting a chime plays a preview sound",
-				selector: { select: {
-					mode: "dropdown",
-					options: Be
-				} }
-			},
-			{
-				name: "icon",
-				label: `Icon (default: ${t})`,
-				selector: { icon: { placeholder: t } }
-			},
-			{
-				name: "message",
-				label: "Alert Message (Optional)",
-				helper: "Supports {{ name }}, {{ state }}, and {{ entity }}. Leave empty to show \"<entity name> is <state>\". Hold any active alert banner on the card to Snooze (30m) or Dismiss.",
-				selector: { text: {} }
+				name: "",
+				type: "grid",
+				schema: [{
+					name: "icon",
+					label: `Icon (default: ${t})`,
+					selector: { icon: { placeholder: t } }
+				}, {
+					name: "message",
+					label: "Custom Message (Optional)",
+					selector: { text: {} }
+				}]
 			}
 		];
 		return this.ruleSchemaCache.set(s, u), u;
@@ -1886,8 +2006,27 @@ var Ie = {
 		}, u = [e ? "Enabled" : "Disabled"];
 		e && n && u.push(t?.arm_script ? `Arm: ${t.arm_script}` : "Keypad enabled");
 		let d = [o ? "Enabled" : "Disabled"];
-		return o && a?.disarm_script && d.push(`Disarm: ${a.disarm_script}`), P`
+		o && a?.disarm_script && d.push(`Disarm: ${a.disarm_script}`);
+		let f = {
+			theme: Ie(this.config.theme),
+			show_last_changed: this.config.show_last_changed !== !1
+		};
+		return P`
       <div class="editor-container">
+        <!-- Overall Card Configuration -->
+        <div class="section-label">Overall</div>
+        <div class="overall-card">
+          <ha-form
+            .hass=${this.hass}
+            .data=${f}
+            .schema=${this.overallSchema}
+            .computeLabel=${this.computeLabel}
+            .computeHelper=${this.computeHelper}
+            @value-changed=${(e) => this.onOverallFormChanged(e)}
+          ></ha-form>
+        </div>
+
+        <div class="section-label">Security &amp; Alarm</div>
         <!-- Default "All Secured" Rule Card (Collapsible) -->
         ${this.renderExpansionPanel({
 			index: -1,
@@ -1986,21 +2125,24 @@ var Ie = {
           `
 		})}
 
+        <div class="section-header-row">
+          <div class="section-label">Alert Rules (${this.config.alerts.length})</div>
+        </div>
         <!-- Collapsible Alert Rules List (Only 1 open at a time) -->
         ${this.config.alerts.map((e, t) => {
-			let n = this.expandedRuleIndex === t, r = (e.priority || "P2").toUpperCase(), i = Pe(e.template || e.severity), a = this.normalizeRuleEntities(e), o = this.normalizeRuleStates(e), s = Y(e.chime), c = a[0], l = c ? this.hass?.states?.[c] : void 0, u = l?.attributes?.friendly_name || c || `Alert Rule #${t + 1}`, d = l?.attributes?.unit_of_measurement, f = l?.state === void 0 ? void 0 : `${l.state}${d ? ` ${d}` : ""}`, p = {
+			let n = this.expandedRuleIndex === t, r = (e.priority || "P2").toUpperCase(), { severity: i } = Le(this.config?.theme, e.template || e.severity), a = this.normalizeRuleEntities(e), o = this.normalizeRuleStates(e), s = Y(e.chime), c = a[0], l = c ? this.hass?.states?.[c] : void 0, u = l?.attributes?.friendly_name || c || `Alert Rule #${t + 1}`, d = l?.attributes?.unit_of_measurement, f = l?.state === void 0 ? void 0 : `${l.state}${d ? ` ${d}` : ""}`, p = {
 				priority: r,
 				entities: a,
 				operator: e.operator || "equals",
 				states: o,
 				for: this.normalizeDurationObject(e.for ?? e.duration),
-				template: (e.template || e.severity || "INFO").toUpperCase(),
+				template: i.name,
 				chime: s,
 				icon: e.icon || "",
 				message: e.message || ""
 			}, m = [a.length === 0 ? "No entity selected" : a.length === 1 ? a[0] : `${a[0]} +${a.length - 1} more`];
 			o.length > 0 && m.push(`[${o.join(", ")}]`), s !== "none" && m.push(`Chime: ${s}`);
-			let h = i.name === "CRITICAL" ? "var(--error-color, #ef4444)" : i.name === "WARNING" || i.name === "STRIPE" ? "var(--warning-color, #f59e0b)" : i.name === "SECURE" ? "var(--success-color, #22c55e)" : i.name === "NEON" ? "var(--accent-color, var(--primary-color, #a855f7))" : i.name === "GLASS" || i.name === "MINIMAL" ? "var(--primary-color, #03a9f4)" : "var(--info-color, #03a9f4)";
+			let h = i.name === "CRITICAL" ? "var(--error-color, #ef4444)" : i.name === "WARNING" ? "var(--warning-color, #f59e0b)" : i.name === "SECURE" ? "var(--success-color, #22c55e)" : "var(--info-color, #03a9f4)", g = i.name === "SECURE" ? "GREEN" : i.name;
 			return this.renderExpansionPanel({
 				index: t,
 				isOpen: n,
@@ -2008,7 +2150,7 @@ var Ie = {
 				iconColorVar: h,
 				badge: r,
 				badgeClass: `priority-${r.toLowerCase()}`,
-				title: `${u} (${i.name})`,
+				title: `${u} · ${g}`,
 				subtitle: m.join(" · "),
 				actions: this.renderDeleteIconButton("Remove rule", (e) => this.removeRule(t, e)),
 				content: P`
@@ -2051,8 +2193,31 @@ var Ie = {
     .editor-container {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       padding: 4px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary-text-color);
+      padding: 4px 2px 0 2px;
+    }
+
+    .overall-card {
+      padding: 12px 14px;
+      border-radius: var(--ha-card-border-radius, 12px);
+      border: 1px solid var(--outline-color, var(--divider-color, rgba(0, 0, 0, 0.12)));
+      background: var(--ha-card-background, var(--card-background-color, transparent));
     }
 
     ha-expansion-panel {
@@ -2370,7 +2535,7 @@ var Ie = {
 };
 Z([W({ attribute: !1 })], Q.prototype, "hass", void 0), Z([G()], Q.prototype, "config", void 0), Z([G()], Q.prototype, "expandedRuleIndex", void 0), Z([G()], Q.prototype, "revealPasscodes", void 0), Q = Z([Se("guardian-alerts-card-editor")], Q);
 // src/guardian-alerts-card.ts
-var He = {
+var Ke = {
 	P1: 1,
 	P2: 2,
 	P3: 3,
@@ -2414,6 +2579,8 @@ var $ = class extends U {
 	static getStubConfig() {
 		return {
 			type: "custom:guardian-alerts-card",
+			theme: "ORIGAMI",
+			show_last_changed: !0,
 			show_default_alert: !0,
 			default_alert: {
 				template: "SECURE",
@@ -2925,7 +3092,7 @@ var $ = class extends U {
 				});
 			}
 		}), e.sort((e, t) => {
-			let n = He[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = He[(t.rule.priority || "P2").toUpperCase()] ?? 2;
+			let n = Ke[(e.rule.priority || "P2").toUpperCase()] ?? 2, r = Ke[(t.rule.priority || "P2").toUpperCase()] ?? 2;
 			return n === r ? (e.index ?? 0) - (t.index ?? 0) : n - r;
 		});
 		let t = e, n = this.config.default_alert?.keypad, r = n?.enabled !== !1, i = n?.entity?.trim(), a = i ? this.getKeypadStateInfo(i) : void 0, o = this.config.show_default_alert !== !1, s = this.config.triggered_alarm, c = s?.enabled !== !1, l = s?.entity?.trim() || i, u = l ? this.getKeypadStateInfo(l) : void 0, d = u?.isTriggered ?? !1, f = i || l, p = f ? this.getKeypadStateInfo(f) : void 0, m = (p?.canDisarm ?? !1) && !(p?.isTriggered ?? !1), h = () => {
@@ -2982,11 +3149,11 @@ var $ = class extends U {
 		return P`
       <div class="card-container">
         ${t.map(({ kind: e, rule: t, index: n, entityId: i, key: o }) => {
-			let s = Pe(t.template || t.severity), c = t.icon?.trim() || s.defaultIcon, d = n === null ? null : (t.priority || "P2").toUpperCase(), m = d ? `${d} · ${s.name}` : s.name, h = n === null ? null : this.formatLastChanged(i), g = o !== null && this.holdMenuKey === o, _ = e === "secure", v = e === "armed", y = e === "triggered", b = _ && r, x = v && r, S = _ ? a : v ? p : y ? u : void 0, C = S?.formattedState, w = S?.isArmed ?? !1, ee = (S?.isArming ?? !1) || (S?.isPendingOrTriggered ?? !1);
+			let { theme: s, severity: c } = Le(this.config.theme, t.template || t.severity), d = t.icon?.trim() || c.defaultIcon, m = n === null ? null : (t.priority || "P2").toUpperCase(), h = m ? `${m} · ${c.name}` : c.name, g = this.config.show_last_changed !== !1 && n !== null ? this.formatLastChanged(i) : null, _ = o !== null && this.holdMenuKey === o, v = e === "secure", y = e === "armed", b = e === "triggered", x = v && r, S = y && r, C = v ? a : y ? p : b ? u : void 0, w = C?.formattedState, T = C?.isArmed ?? !1, E = (C?.isArming ?? !1) || (C?.isPendingOrTriggered ?? !1);
 			return P`
-            <div class="banner-wrapper ${(b || x) && this.keypadOpen || y && this.disarmKeypadOpen ? "keypad-open" : ""}">
+            <div class="banner-wrapper ${(x || S) && this.keypadOpen || b && this.disarmKeypadOpen ? "keypad-open" : ""}">
               <div
-                class="banner template-${s.name.toLowerCase()}"
+                class="banner theme-${s.toLowerCase()} severity-${c.name.toLowerCase()}"
                 style=${t.icon_color ? `--custom-icon-color: ${t.icon_color};` : ""}
                 title=${n === null ? "" : "Hold to Snooze or Dismiss"}
                 @pointerdown=${() => this.onBannerPointerDown(o)}
@@ -2996,42 +3163,42 @@ var $ = class extends U {
                 @contextmenu=${(e) => this.onBannerContextMenu(e, o)}
               >
                 <div class="icon-wrap">
-                  <ha-icon .icon="${c}"></ha-icon>
+                  <ha-icon .icon="${d}"></ha-icon>
                 </div>
                 <div class="content">
                   <div class="badge-row">
-                    <span class="badge">${m}</span>
-                    ${h ? P`
+                    <span class="badge">${h}</span>
+                    ${g ? P`
                           <span
                             class="last-changed-badge"
-                            title="Last changed: ${h.full}"
+                            title="Last changed: ${g.full}"
                           >
-                            🕒 ${h.relative}
+                            🕒 ${g.relative}
                           </span>
                         ` : I}
                   </div>
                   <span class="message">${this.formatMessage(t, i)}</span>
                 </div>
 
-                ${_ && (b || this.armDelayRemaining > 0 || C !== void 0) || v || y ? P`
+                ${v && (x || this.armDelayRemaining > 0 || w !== void 0) || y || b ? P`
                       <div class="secure-right-controls">
-                        ${_ && this.armDelayRemaining > 0 ? P`
+                        ${v && this.armDelayRemaining > 0 ? P`
                               <span class="alarm-status-badge arming">
                                 ⏳ Arming in ${this.armDelayRemaining}s
                               </span>
-                            ` : C === void 0 ? I : P`
+                            ` : w === void 0 ? I : P`
                                 <span
-                                  class="alarm-status-badge ${ee ? "arming" : w ? "armed" : "disarmed"}"
+                                  class="alarm-status-badge ${E ? "arming" : T ? "armed" : "disarmed"}"
                                 >
-                                  ${S?.isArming ? "⏳" : S?.isPendingOrTriggered ? "⚠️" : w ? "🔒" : "🔓"} ${C}
+                                  ${C?.isArming ? "⏳" : C?.isPendingOrTriggered ? "⚠️" : T ? "🔒" : "🔓"} ${w}
                                 </span>
                               `}
-                        ${b || x ? P`
+                        ${x || S ? P`
                               <button
                                 type="button"
                                 class="keypad-toggle-btn ${this.keypadOpen ? "active" : ""}"
-                                title=${this.keypadOpen ? x ? "Close Disarm Keypad" : "Close Keypad" : x ? "Open Disarm Keypad" : "Open Arm / Away Keypad"}
-                                aria-label=${this.keypadOpen ? x ? "Close Disarm Keypad" : "Close Keypad" : x ? "Open Disarm Keypad" : "Open Arm / Away Keypad"}
+                                title=${this.keypadOpen ? S ? "Close Disarm Keypad" : "Close Keypad" : S ? "Open Disarm Keypad" : "Open Arm / Away Keypad"}
+                                aria-label=${this.keypadOpen ? S ? "Close Disarm Keypad" : "Close Keypad" : S ? "Open Disarm Keypad" : "Open Arm / Away Keypad"}
                                 aria-expanded=${this.keypadOpen ? "true" : "false"}
                                 @pointerdown=${(e) => e.stopPropagation()}
                                 @pointerup=${(e) => e.stopPropagation()}
@@ -3039,7 +3206,7 @@ var $ = class extends U {
                               >
                                 <ha-icon icon="mdi:dialpad"></ha-icon>
                               </button>
-                            ` : y ? P`
+                            ` : b ? P`
                                 <button
                                   type="button"
                                   class="keypad-toggle-btn ${this.disarmKeypadOpen ? "active" : ""}"
@@ -3056,7 +3223,7 @@ var $ = class extends U {
                       </div>
                     ` : I}
 
-                ${g && o ? P`
+                ${_ && o ? P`
                       <div
                         class="hold-menu-overlay"
                         @pointerdown=${(e) => e.stopPropagation()}
@@ -3093,7 +3260,7 @@ var $ = class extends U {
                 <span class="bottom-ribbon" aria-hidden="true"></span>
               </div>
 
-              ${b && this.keypadOpen ? this.renderKeypadDropdown() : x && this.keypadOpen || y && this.disarmKeypadOpen ? this.renderDisarmKeypadDropdown(v ? f : l) : I}
+              ${x && this.keypadOpen ? this.renderKeypadDropdown() : S && this.keypadOpen || b && this.disarmKeypadOpen ? this.renderDisarmKeypadDropdown(y ? f : l) : I}
             </div>
           `;
 		})}
@@ -3102,8 +3269,8 @@ var $ = class extends U {
 	}
 	static {
 		this.styles = [
-			Ne,
-			...Object.values(K).map((e) => e.styles),
+			Me,
+			...Object.values(Ne).map((e) => e.styles),
 			o`
       .card-container {
         display: flex;

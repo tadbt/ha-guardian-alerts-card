@@ -1,7 +1,7 @@
 import { LitElement, PropertyValues, html, css, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { HomeAssistant } from 'custom-card-helpers';
-import { AlertTemplates, baseCardStyles, getTemplate } from './templates';
+import { AlertTemplates, baseCardStyles, resolveThemeAndSeverity } from './templates';
 import { playChime } from './chime';
 import {
   AlertPriority,
@@ -141,6 +141,8 @@ export class GuardianAlertsCard extends LitElement {
   public static getStubConfig(): GuardianAlertsCardConfig {
     return {
       type: 'custom:guardian-alerts-card',
+      theme: 'ORIGAMI',
+      show_last_changed: true,
       show_default_alert: true,
       default_alert: {
         template: 'SECURE',
@@ -1220,11 +1222,15 @@ export class GuardianAlertsCard extends LitElement {
     return html`
       <div class="card-container">
         ${entriesToRender.map(({ kind, rule, index, entityId, key }) => {
-          const tpl = getTemplate(rule.template || rule.severity);
+          const { theme, severity: tpl } = resolveThemeAndSeverity(
+            this.config.theme,
+            rule.template || rule.severity
+          );
           const icon = rule.icon?.trim() || tpl.defaultIcon;
           const priority = index !== null ? (rule.priority || 'P2').toUpperCase() : null;
           const badgeText = priority ? `${priority} · ${tpl.name}` : tpl.name;
-          const lastChanged = index !== null ? this.formatLastChanged(entityId) : null;
+          const showLastChanged = this.config.show_last_changed !== false;
+          const lastChanged = showLastChanged && index !== null ? this.formatLastChanged(entityId) : null;
           const isHoldMenuOpen = key !== null && this.holdMenuKey === key;
           const isSecureDefault = kind === 'secure';
           const isArmedCard = kind === 'armed';
@@ -1250,7 +1256,7 @@ export class GuardianAlertsCard extends LitElement {
           return html`
             <div class="banner-wrapper ${isAnyKeypadOpen ? 'keypad-open' : ''}">
               <div
-                class="banner template-${tpl.name.toLowerCase()}"
+                class="banner theme-${theme.toLowerCase()} severity-${tpl.name.toLowerCase()}"
                 style=${rule.icon_color ? `--custom-icon-color: ${rule.icon_color};` : ''}
                 title=${index !== null ? 'Hold to Snooze or Dismiss' : ''}
                 @pointerdown=${() => this.onBannerPointerDown(key)}

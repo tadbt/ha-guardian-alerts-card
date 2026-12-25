@@ -1,3 +1,5 @@
+export type CardTheme = 'ORIGAMI' | 'GLASS' | 'MINIMAL' | 'NEON' | 'STRIPE';
+
 export type AlertSeverity =
     | 'SECURE'
     | 'INFO'
@@ -72,6 +74,8 @@ export interface TriggeredAlarmConfig {
 export interface GuardianAlertsCardConfig {
     type: string;
     title?: string;
+    theme?: CardTheme;
+    show_last_changed?: boolean;
     show_default_alert?: boolean;
     default_alert?: DefaultAlertConfig;
     triggered_alarm?: TriggeredAlarmConfig;

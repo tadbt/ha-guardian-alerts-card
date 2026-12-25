@@ -5,6 +5,7 @@ import {
   AlertPriority,
   AlertRule,
   AlertSeverity,
+  CardTheme,
   ChimeType,
   DefaultAlertConfig,
   DurationConfig,
@@ -13,15 +14,17 @@ import {
   StateOperator,
   TriggeredAlarmConfig,
 } from './types';
-import { getTemplate } from './templates';
+import { getTemplate, normalizeCardTheme, resolveThemeAndSeverity } from './templates';
 import { normalizeChimeType, playChime } from './chime';
 
 interface HaFormSchemaItem {
   name: string;
+  type?: string;
   label?: string;
   helper?: string;
   required?: boolean;
-  selector: Record<string, any>;
+  selector?: Record<string, any>;
+  schema?: HaFormSchemaItem[];
 }
 
 const PRIORITY_RANK: Record<string, number> = {
@@ -32,38 +35,42 @@ const PRIORITY_RANK: Record<string, number> = {
 };
 
 const PRIORITY_OPTIONS = [
-  { value: 'P1', label: 'P1 — Highest Priority (Top of Alert List)' },
-  { value: 'P2', label: 'P2 — High Priority' },
-  { value: 'P3', label: 'P3 — Medium Priority' },
-  { value: 'P4', label: 'P4 — Low Priority' },
+  { value: 'P1', label: 'P1 — Highest' },
+  { value: 'P2', label: 'P2 — High' },
+  { value: 'P3', label: 'P3 — Medium' },
+  { value: 'P4', label: 'P4 — Low' },
 ];
 
-const TEMPLATE_OPTIONS = [
-  { value: 'SECURE', label: 'SECURE (Green — Static Shield)' },
-  { value: 'INFO', label: 'INFO (Blue — Static Origami)' },
-  { value: 'WARNING', label: 'WARNING (Amber — Slow Flash)' },
-  { value: 'CRITICAL', label: 'CRITICAL (Red — Slow Flash)' },
-  { value: 'GLASS', label: 'GLASS (Frosted Translucent)' },
-  { value: 'MINIMAL', label: 'MINIMAL (Clean Left Accent Bar)' },
-  { value: 'NEON', label: 'NEON (Glowing Cyber Accent)' },
-  { value: 'STRIPE', label: 'STRIPE (Diagonal Caution Stripes)' },
+const THEME_OPTIONS = [
+  { value: 'ORIGAMI', label: 'Origami (Folded Paper)' },
+  { value: 'GLASS', label: 'Glass (Frosted Blur)' },
+  { value: 'MINIMAL', label: 'Minimal (Left Accent)' },
+  { value: 'NEON', label: 'Neon (Glowing Cyber)' },
+  { value: 'STRIPE', label: 'Stripe (Caution Stripes)' },
+];
+
+const SEVERITY_OPTIONS = [
+  { value: 'CRITICAL', label: 'Critical (Red · Flash)' },
+  { value: 'WARNING', label: 'Warning (Amber · Flash)' },
+  { value: 'SECURE', label: 'Green (Secure · Static)' },
+  { value: 'INFO', label: 'Info (Blue · Static)' },
 ];
 
 const OPERATOR_OPTIONS = [
-  { value: 'equals', label: 'Equal (=) — Matches any selected state' },
-  { value: 'not_equals', label: 'Not Equal (≠) — Does not match selected state(s)' },
-  { value: 'contains', label: 'Contains — State contains text' },
-  { value: 'gt', label: 'Greater Than (>) — Numeric value above' },
-  { value: 'gte', label: 'Greater or Equal (≥) — Numeric value at or above' },
-  { value: 'lt', label: 'Less Than (<) — Numeric value below' },
-  { value: 'lte', label: 'Less or Equal (≤) — Numeric value at or below' },
+  { value: 'equals', label: 'Equals (=)' },
+  { value: 'not_equals', label: 'Not Equal (≠)' },
+  { value: 'contains', label: 'Contains' },
+  { value: 'gt', label: 'Greater Than (>)' },
+  { value: 'gte', label: 'Greater or Equal (≥)' },
+  { value: 'lt', label: 'Less Than (<)' },
+  { value: 'lte', label: 'Less or Equal (≤)' },
 ];
 
 const CHIME_OPTIONS = [
   { value: 'none', label: 'None (Silent)' },
-  { value: 'soft_chime', label: 'Soft Chime (Warm Two-Tone Bell)' },
-  { value: 'double_beep', label: 'Double Beep (Crisp Alert Pip)' },
-  { value: 'urgent_alarm', label: 'Urgent Alarm (High-Priority Pulse)' },
+  { value: 'soft_chime', label: 'Soft Chime' },
+  { value: 'double_beep', label: 'Double Beep' },
+  { value: 'urgent_alarm', label: 'Urgent Alarm' },
 ];
 
 const DOMAIN_STATE_SUGGESTIONS: Record<string, string[]> = {
@@ -150,6 +157,8 @@ export class GuardianAlertsCardEditor extends LitElement {
     const rawAlerts = Array.isArray(config?.alerts) ? config.alerts.map((r) => ({ ...r })) : [];
     this.config = {
       ...config,
+      theme: normalizeCardTheme(config?.theme),
+      show_last_changed: config?.show_last_changed ?? true,
       show_default_alert: config?.show_default_alert ?? true,
       default_alert: {
         template: 'SECURE',
@@ -368,6 +377,45 @@ export class GuardianAlertsCardEditor extends LitElement {
     return options;
   }
 
+  private overallSchema: HaFormSchemaItem[] = [
+    {
+      name: '',
+      type: 'grid',
+      schema: [
+        {
+          name: 'theme',
+          label: 'Card Theme',
+          helper: 'Visual style applied to all alert cards',
+          selector: {
+            select: {
+              mode: 'dropdown',
+              options: THEME_OPTIONS,
+            },
+          },
+        },
+        {
+          name: 'show_last_changed',
+          label: 'Show Last Changed Time',
+          selector: { boolean: {} },
+        },
+      ],
+    },
+  ];
+
+  private onOverallFormChanged(ev: CustomEvent): void {
+    ev.stopPropagation();
+    if (!this.config) return;
+    const value = ev.detail?.value;
+    if (!value) return;
+
+    this.emitConfigChanged({
+      ...this.config,
+      type: this.config.type || 'custom:guardian-alerts-card',
+      theme: normalizeCardTheme(value.theme) as CardTheme,
+      show_last_changed: value.show_last_changed !== false,
+    });
+  }
+
   private getDefaultAlertSchema(showDefault: boolean, keypadEnabled: boolean): HaFormSchemaItem[] {
     const cacheKey = `${showDefault}:${keypadEnabled}`;
     const cached = this.defaultSchemaCache.get(cacheKey);
@@ -384,79 +432,100 @@ export class GuardianAlertsCardEditor extends LitElement {
     if (showDefault) {
       schema.push(
         {
-          name: 'message',
-          label: 'Default Secured Message',
-          selector: { text: {} },
-        },
-        {
-          name: 'template',
-          label: 'Default Banner Color / Template',
-          selector: {
-            select: {
-              mode: 'dropdown',
-              options: TEMPLATE_OPTIONS,
+          name: '',
+          type: 'grid',
+          schema: [
+            {
+              name: 'message',
+              label: 'Message',
+              selector: { text: {} },
             },
-          },
-        },
-        {
-          name: 'icon',
-          label: 'Default Shield Icon',
-          selector: {
-            icon: {
-              placeholder: 'mdi:shield-check',
+            {
+              name: 'template',
+              label: 'Color',
+              selector: {
+                select: {
+                  mode: 'dropdown',
+                  options: SEVERITY_OPTIONS,
+                },
+              },
             },
-          },
+          ],
         },
         {
-          name: 'keypad_enabled',
-          label: 'Show Keypad Button on Secure Card',
-          selector: { boolean: {} },
+          name: '',
+          type: 'grid',
+          schema: [
+            {
+              name: 'icon',
+              label: 'Icon',
+              selector: {
+                icon: {
+                  placeholder: 'mdi:shield-check',
+                },
+              },
+            },
+            {
+              name: 'keypad_enabled',
+              label: 'Show Keypad Button',
+              selector: { boolean: {} },
+            },
+          ],
         }
       );
 
       if (keypadEnabled) {
         schema.push(
           {
-            name: 'keypad_arm_script',
-            label: 'Set Alarm (Arm) Script',
-            helper: 'Existing Home Assistant script to run when setting/arming the alarm',
-            selector: { entity: { domain: 'script' } },
-          },
-          {
-            name: 'keypad_away_script',
-            label: 'Arm Away Script (Optional)',
-            helper: 'Optional script to run when Away is pressed (uses Arm script if blank)',
-            selector: { entity: { domain: 'script' } },
+            name: '',
+            type: 'grid',
+            schema: [
+              {
+                name: 'keypad_arm_script',
+                label: 'Arm Script',
+                selector: { entity: { domain: 'script' } },
+              },
+              {
+                name: 'keypad_away_script',
+                label: 'Arm Away Script (Optional)',
+                selector: { entity: { domain: 'script' } },
+              },
+            ],
           },
           {
             name: 'keypad_entity',
             label: 'Alarm Status Entity (Optional)',
-            helper: 'Optional alarm_control_panel entity to display live status (Disarmed / Armed) and switch to Armed view',
+            helper: 'Tracks live Disarmed / Armed status',
             selector: { entity: { domain: 'alarm_control_panel' } },
           },
           {
-            name: 'keypad_chime',
-            label: 'Chime on Arm / Away',
-            selector: {
-              select: {
-                mode: 'dropdown',
-                options: CHIME_OPTIONS,
+            name: '',
+            type: 'grid',
+            schema: [
+              {
+                name: 'keypad_chime',
+                label: 'Arm / Away Chime',
+                selector: {
+                  select: {
+                    mode: 'dropdown',
+                    options: CHIME_OPTIONS,
+                  },
+                },
               },
-            },
-          },
-          {
-            name: 'keypad_arm_delay',
-            label: 'Arm Delay (seconds)',
-            helper: 'Optional countdown in seconds before arming (0 = immediate)',
-            selector: {
-              number: {
-                min: 0,
-                max: 300,
-                step: 1,
-                mode: 'box',
-                unit_of_measurement: 's',
+              {
+                name: 'keypad_arm_delay',
+                label: 'Arm Delay (s)',
+                selector: {
+                  number: {
+                    min: 0,
+                    max: 300,
+                    step: 1,
+                    mode: 'box',
+                    unit_of_measurement: 's',
+                  },
+                },
               },
-            },
+            ],
           }
         );
       }
@@ -473,7 +542,7 @@ export class GuardianAlertsCardEditor extends LitElement {
     const schema: HaFormSchemaItem[] = [
       {
         name: 'triggered_enabled',
-        label: 'Show Triggered Alarm Disarm Card when alarm is triggered',
+        label: 'Show Disarm Card when alarm is triggered',
         selector: { boolean: {} },
       },
     ];
@@ -481,50 +550,66 @@ export class GuardianAlertsCardEditor extends LitElement {
     if (enabled) {
       schema.push(
         {
-          name: 'triggered_disarm_script',
-          label: 'Disable Alarm (Disarm) Script',
-          helper: 'Existing Home Assistant script to run when disabling/disarming the alarm',
-          selector: { entity: { domain: 'script' } },
-        },
-        {
-          name: 'triggered_entity',
-          label: 'Alarm Status Entity (Optional)',
-          helper: 'Optional alarm_control_panel entity to monitor for triggered state (defaults to Secure Card status entity if blank)',
-          selector: { entity: { domain: 'alarm_control_panel' } },
-        },
-        {
-          name: 'triggered_message',
-          label: 'Triggered Alarm Message',
-          selector: { text: {} },
-        },
-        {
-          name: 'triggered_template',
-          label: 'Banner Color / Template',
-          selector: {
-            select: {
-              mode: 'dropdown',
-              options: TEMPLATE_OPTIONS,
+          name: '',
+          type: 'grid',
+          schema: [
+            {
+              name: 'triggered_disarm_script',
+              label: 'Disarm Script',
+              selector: { entity: { domain: 'script' } },
             },
-          },
+            {
+              name: 'triggered_entity',
+              label: 'Alarm Status Entity (Optional)',
+              selector: { entity: { domain: 'alarm_control_panel' } },
+            },
+          ],
         },
         {
-          name: 'triggered_icon',
-          label: 'Triggered Alarm Icon',
-          selector: {
-            icon: {
-              placeholder: 'mdi:shield-alert',
+          name: '',
+          type: 'grid',
+          schema: [
+            {
+              name: 'triggered_message',
+              label: 'Message',
+              selector: { text: {} },
             },
-          },
+            {
+              name: 'triggered_template',
+              label: 'Color',
+              selector: {
+                select: {
+                  mode: 'dropdown',
+                  options: SEVERITY_OPTIONS,
+                },
+              },
+            },
+          ],
         },
         {
-          name: 'triggered_chime',
-          label: 'Chime on Disarm',
-          selector: {
-            select: {
-              mode: 'dropdown',
-              options: CHIME_OPTIONS,
+          name: '',
+          type: 'grid',
+          schema: [
+            {
+              name: 'triggered_icon',
+              label: 'Icon',
+              selector: {
+                icon: {
+                  placeholder: 'mdi:shield-alert',
+                },
+              },
             },
-          },
+            {
+              name: 'triggered_chime',
+              label: 'Disarm Chime',
+              selector: {
+                select: {
+                  mode: 'dropdown',
+                  options: CHIME_OPTIONS,
+                },
+              },
+            },
+          ],
         }
       );
     }
@@ -547,34 +632,39 @@ export class GuardianAlertsCardEditor extends LitElement {
     if (cached) return cached;
 
     const stateLabel = liveStateDisplay
-      ? `Trigger State(s) / Value(s) (Current: ${liveStateDisplay})`
-      : 'Trigger State(s) / Value(s)';
+      ? `Trigger States (Now: ${liveStateDisplay})`
+      : 'Trigger States';
 
     const schema: HaFormSchemaItem[] = [
       {
-        name: 'priority',
-        label: 'Priority Level (Reorders alerts: P1 first -> P4 last)',
-        selector: {
-          select: {
-            mode: 'dropdown',
-            options: PRIORITY_OPTIONS,
+        name: '',
+        type: 'grid',
+        schema: [
+          {
+            name: 'priority',
+            label: 'Priority',
+            selector: {
+              select: {
+                mode: 'dropdown',
+                options: PRIORITY_OPTIONS,
+              },
+            },
           },
-        },
-      },
-      {
-        name: 'template',
-        label: 'Alert Template / Severity Color',
-        selector: {
-          select: {
-            mode: 'dropdown',
-            options: TEMPLATE_OPTIONS,
+          {
+            name: 'template',
+            label: 'Color',
+            selector: {
+              select: {
+                mode: 'dropdown',
+                options: SEVERITY_OPTIONS,
+              },
+            },
           },
-        },
+        ],
       },
       {
         name: 'entities',
-        label: 'Entities to Monitor (Select one or more sensors/entities)',
-        helper: 'Alert triggers independently for any selected entity that matches the state below',
+        label: 'Entities to Monitor',
         required: true,
         selector: {
           entity: {
@@ -583,63 +673,76 @@ export class GuardianAlertsCardEditor extends LitElement {
         },
       },
       {
-        name: 'operator',
-        label: 'State Match Condition',
-        selector: {
-          select: {
-            mode: 'dropdown',
-            options: OPERATOR_OPTIONS,
+        name: '',
+        type: 'grid',
+        schema: [
+          {
+            name: 'operator',
+            label: 'Condition',
+            selector: {
+              select: {
+                mode: 'dropdown',
+                options: OPERATOR_OPTIONS,
+              },
+            },
           },
-        },
-      },
-      {
-        name: 'states',
-        label: stateLabel,
-        helper: 'Select one or more states, or type any custom value/text and press Enter',
-        required: true,
-        selector: {
-          select: {
-            multiple: true,
-            custom_value: true,
-            mode: 'dropdown',
-            options: stateOptions,
+          {
+            name: 'states',
+            label: stateLabel,
+            required: true,
+            selector: {
+              select: {
+                multiple: true,
+                custom_value: true,
+                mode: 'dropdown',
+                options: stateOptions,
+              },
+            },
           },
-        },
+        ],
       },
       {
-        name: 'for',
-        label: 'Time in State Before Alerting (hh:mm:ss)',
-        helper: 'How long an entity must stay in the matching state before the alert shows (00:00:00 = immediately)',
-        selector: {
-          duration: {},
-        },
-      },
-      {
-        name: 'chime',
-        label: 'Chime Notification Sound (Plays when alert activates)',
-        helper: 'Selecting a chime plays a preview sound',
-        selector: {
-          select: {
-            mode: 'dropdown',
-            options: CHIME_OPTIONS,
+        name: '',
+        type: 'grid',
+        schema: [
+          {
+            name: 'for',
+            label: 'Delay (For)',
+            selector: {
+              duration: {},
+            },
           },
-        },
-      },
-      {
-        name: 'icon',
-        label: `Icon (default: ${defaultIcon})`,
-        selector: {
-          icon: {
-            placeholder: defaultIcon,
+          {
+            name: 'chime',
+            label: 'Chime',
+            selector: {
+              select: {
+                mode: 'dropdown',
+                options: CHIME_OPTIONS,
+              },
+            },
           },
-        },
+        ],
       },
       {
-        name: 'message',
-        label: 'Alert Message (Optional)',
-        helper:
-          'Supports {{ name }}, {{ state }}, and {{ entity }}. Leave empty to show "<entity name> is <state>". Hold any active alert banner on the card to Snooze (30m) or Dismiss.',
-        selector: { text: {} },
+        name: '',
+        type: 'grid',
+        schema: [
+          {
+            name: 'icon',
+            label: `Icon (default: ${defaultIcon})`,
+            selector: {
+              icon: {
+                placeholder: defaultIcon,
+              },
+            },
+          },
+          {
+            name: 'message',
+            label: 'Custom Message (Optional)',
+            selector: { text: {} },
+          },
+        ],
       },
     ];
 
@@ -1056,8 +1159,27 @@ export class GuardianAlertsCardEditor extends LitElement {
       triggeredSubtitleParts.push(`Disarm: ${triggeredCfg.disarm_script}`);
     }
 
+    const overallData = {
+      theme: normalizeCardTheme(this.config.theme),
+      show_last_changed: this.config.show_last_changed !== false,
+    };
+
     return html`
       <div class="editor-container">
+        <!-- Overall Card Configuration -->
+        <div class="section-label">Overall</div>
+        <div class="overall-card">
+          <ha-form
+            .hass=${this.hass}
+            .data=${overallData}
+            .schema=${this.overallSchema}
+            .computeLabel=${this.computeLabel}
+            .computeHelper=${this.computeHelper}
+            @value-changed=${(ev: CustomEvent) => this.onOverallFormChanged(ev)}
+          ></ha-form>
+        </div>
+
+        <div class="section-label">Security &amp; Alarm</div>
         <!-- Default "All Secured" Rule Card (Collapsible) -->
         ${this.renderExpansionPanel({
           index: -1,
@@ -1166,11 +1288,17 @@ export class GuardianAlertsCardEditor extends LitElement {
           `,
         })}
 
+        <div class="section-header-row">
+          <div class="section-label">Alert Rules (${this.config.alerts.length})</div>
+        </div>
         <!-- Collapsible Alert Rules List (Only 1 open at a time) -->
         ${this.config.alerts.map((rule, index) => {
           const isOpen = this.expandedRuleIndex === index;
           const priority = (rule.priority || 'P2').toUpperCase();
-          const tpl = getTemplate(rule.template || rule.severity);
+          const { severity: tpl } = resolveThemeAndSeverity(
+            this.config?.theme,
+            rule.template || rule.severity
+          );
           const selectedEntities = this.normalizeRuleEntities(rule);
           const selectedStates = this.normalizeRuleStates(rule);
           const chime = normalizeChimeType(rule.chime);
@@ -1191,7 +1319,7 @@ export class GuardianAlertsCardEditor extends LitElement {
             operator: rule.operator || 'equals',
             states: selectedStates,
             for: this.normalizeDurationObject(rule.for ?? rule.duration),
-            template: (rule.template || rule.severity || 'INFO').toUpperCase(),
+            template: tpl.name,
             chime,
             icon: rule.icon || '',
             message: rule.message || '',
@@ -1211,15 +1339,13 @@ export class GuardianAlertsCardEditor extends LitElement {
           const severityColorVar =
             tpl.name === 'CRITICAL'
               ? 'var(--error-color, #ef4444)'
-              : tpl.name === 'WARNING' || tpl.name === 'STRIPE'
+              : tpl.name === 'WARNING'
                 ? 'var(--warning-color, #f59e0b)'
                 : tpl.name === 'SECURE'
                   ? 'var(--success-color, #22c55e)'
-                  : tpl.name === 'NEON'
-                    ? 'var(--accent-color, var(--primary-color, #a855f7))'
-                    : tpl.name === 'GLASS' || tpl.name === 'MINIMAL'
-                      ? 'var(--primary-color, #03a9f4)'
-                      : 'var(--info-color, #03a9f4)';
+                  : 'var(--info-color, #03a9f4)';
+
+          const colorLabel = tpl.name === 'SECURE' ? 'GREEN' : tpl.name;
 
           return this.renderExpansionPanel({
             index,
@@ -1228,7 +1354,7 @@ export class GuardianAlertsCardEditor extends LitElement {
             iconColorVar: severityColorVar,
             badge: priority,
             badgeClass: `priority-${priority.toLowerCase()}`,
-            title: `${firstEntityName} (${tpl.name})`,
+            title: `${firstEntityName} · ${colorLabel}`,
             subtitle: subtitleParts.join(' · '),
             actions: this.renderDeleteIconButton('Remove rule', (ev: Event) => this.removeRule(index, ev)),
             content: html`
@@ -1278,8 +1404,31 @@ export class GuardianAlertsCardEditor extends LitElement {
     .editor-container {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       padding: 4px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary-text-color);
+      padding: 4px 2px 0 2px;
+    }
+
+    .overall-card {
+      padding: 12px 14px;
+      border-radius: var(--ha-card-border-radius, 12px);
+      border: 1px solid var(--outline-color, var(--divider-color, rgba(0, 0, 0, 0.12)));
+      background: var(--ha-card-background, var(--card-background-color, transparent));
     }
 
     ha-expansion-panel {

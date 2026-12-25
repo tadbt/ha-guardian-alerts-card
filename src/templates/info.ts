@@ -6,6 +6,7 @@ export const InfoTemplate: CardTemplate = {
     defaultIcon: 'mdi:information-outline',
     styles: css`
     /* INFO remains static (no flashing) and adapts to HA theme info/primary/icon colors */
+    .severity-info,
     .template-info {
       --template-accent-color: var(
         --info-color,

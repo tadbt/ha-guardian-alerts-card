@@ -6,6 +6,7 @@ export const SecureTemplate: CardTemplate = {
   defaultIcon: 'mdi:shield-check',
   styles: css`
     /* SECURE remains static (no flashing) with a green theme-aware accent color */
+    .severity-secure,
     .template-secure {
       --template-accent-color: var(
         --success-color,

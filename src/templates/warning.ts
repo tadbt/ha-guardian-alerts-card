@@ -5,6 +5,7 @@ export const WarningTemplate: CardTemplate = {
     name: 'WARNING',
     defaultIcon: 'mdi:alert',
     styles: css`
+    .severity-warning,
     .template-warning {
       --template-accent-color: var(
         --warning-color,
@@ -16,6 +17,7 @@ export const WarningTemplate: CardTemplate = {
       animation: origami-warning-flash 3.8s infinite ease-in-out;
     }
 
+    .severity-warning .icon-wrap ha-icon,
     .template-warning .icon-wrap ha-icon {
       animation: origami-warning-icon 3.8s infinite ease-in-out;
     }

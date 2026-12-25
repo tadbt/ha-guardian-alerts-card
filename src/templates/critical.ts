@@ -5,6 +5,7 @@ export const CriticalTemplate: CardTemplate = {
     name: 'CRITICAL',
     defaultIcon: 'mdi:shield-alert',
     styles: css`
+    .severity-critical,
     .template-critical {
       --template-accent-color: var(
         --error-color,
@@ -16,6 +17,7 @@ export const CriticalTemplate: CardTemplate = {
       animation: origami-critical-flash 2.6s infinite ease-in-out;
     }
 
+    .severity-critical .icon-wrap ha-icon,
     .template-critical .icon-wrap ha-icon {
       animation: origami-critical-icon 2.6s infinite ease-in-out;
     }
